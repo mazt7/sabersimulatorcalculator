@@ -2,219 +2,305 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Saber Simulator Calculator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saber Simulator Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+body {
+  min-height: 100vh;
+  background: #090b10;
+  color: #e8eaf2;
+  font-family: Inter, sans-serif;
+  padding: 40px 20px;
+}
 
-    body {
-      min-height: 100vh;
-      background: #090b10;
-      color: #e8eaf2;
-      font-family: 'Inter', sans-serif;
-      padding: 40px 20px;
-    }
+.container { max-width: 650px; margin: auto; }
 
-    .container {
-      width: 100%;
-      max-width: 650px;
-      margin: auto;
-    }
+header { margin-bottom: 35px; }
+.logo {
+  color: #818cf8;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+h1 { font-size: 32px; font-weight: 800; }
+.subtitle { color: #777f91; font-size: 14px; margin-top: 9px; }
 
-    header {
-      margin-bottom: 35px;
-    }
+.panel {
+  background: #11141d;
+  border: 1px solid #252a38;
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 18px;
+}
 
-    .logo {
-      color: #818cf8;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      margin-bottom: 12px;
-    }
+.panel-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #a5b4fc;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+}
 
-    h1 {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -1.2px;
-    }
+.field { margin-bottom: 21px; }
 
-    .subtitle {
-      color: #777f91;
-      font-size: 14px;
-      margin-top: 9px;
-    }
+label {
+  display: block;
+  color: #a0a7b8;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
 
-    .panel {
-      background: #11141d;
-      border: 1px solid #252a38;
-      border-radius: 12px;
-      padding: 28px;
-      margin-bottom: 18px;
-    }
+input {
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  border: 1px solid #303648;
+  border-radius: 7px;
+  background: #0b0e15;
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
 
-    .panel-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #a5b4fc;
-      letter-spacing: 1px;
-      margin-bottom: 24px;
-      text-transform: uppercase;
-    }
+input:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px #818cf822;
+}
 
-    .field {
-      margin-bottom: 21px;
-    }
+input::placeholder { color: #535b6d; }
 
-    label {
-      display: block;
-      color: #a0a7b8;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 9px;
-    }
+.calculate-btn {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: 7px;
+  background: linear-gradient(100deg, #6366f1, #8b5cf6);
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
 
-    input {
-      width: 100%;
-      height: 48px;
-      padding: 0 15px;
-      border: 1px solid #303648;
-      border-radius: 7px;
-      background: #0b0e15;
-      color: #fff;
-      font-family: inherit;
-      font-size: 15px;
-      outline: none;
-      transition: 0.2s;
-    }
+.calculate-btn:hover { filter: brightness(1.15); }
 
-    input:focus {
-      border-color: #818cf8;
-      box-shadow: 0 0 0 3px #818cf822;
-    }
+.result-panel {
+  background: linear-gradient(135deg, #17182b, #11141d);
+  border: 1px solid #45417d;
+  border-radius: 12px;
+  padding: 28px;
+}
 
-    input::placeholder {
-      color: #535b6d;
-    }
+.result-label {
+  color: #a5a7c5;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 13px;
+}
 
-    .calculate-btn {
-      width: 100%;
-      height: 50px;
-      border: none;
-      border-radius: 7px;
-      background: linear-gradient(100deg, #6366f1, #8b5cf6);
-      color: white;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.2s;
-      margin-top: 5px;
-    }
+.result {
+  color: #a5b4fc;
+  font-size: 32px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
 
-    .calculate-btn:hover {
-      filter: brightness(1.15);
-      transform: translateY(-1px);
-    }
+.error {
+  color: #f87171;
+  font-size: 13px;
+  margin-top: 12px;
+  display: none;
+}
 
-    .result-panel {
-      background: linear-gradient(135deg, #17182b, #11141d);
-      border: 1px solid #45417d;
-      border-radius: 12px;
-      padding: 28px;
-    }
+footer {
+  text-align: center;
+  color: #555d6e;
+  font-size: 12px;
+  margin-top: 30px;
+}
 
-    .result-label {
-      color: #a5a7c5;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 13px;
-    }
-
-    .result {
-      color: #a5b4fc;
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -1px;
-      overflow-wrap: anywhere;
-    }
-
-    footer {
-      text-align: center;
-      color: #555d6e;
-      font-size: 12px;
-      margin-top: 30px;
-    }
-
-    @media (max-width: 480px) {
-      body {
-        padding: 25px 15px;
-      }
-
-      h1 {
-        font-size: 26px;
-      }
-
-      .panel, .result-panel {
-        padding: 22px;
-      }
-
-      .result {
-        font-size: 26px;
-      }
-    }
-  </style>
+@media (max-width: 480px) {
+  body { padding: 25px 15px; }
+  h1 { font-size: 26px; }
+  .panel, .result-panel { padding: 22px; }
+  .result { font-size: 26px; }
+}
+</style>
 </head>
 
 <body>
-  <main class="container">
-    <header>
-      <div class="logo">Saber Simulator</div>
-      <h1>Calculator</h1>
-      <p class="subtitle">Calculate your coins from selling power.</p>
-    </header>
+<main class="container">
+  <header>
+    <div class="logo">SABER SIMULATOR</div>
+    <h1>Calculator</h1>
+    <p class="subtitle">Calculate your coins from selling power.</p>
+  </header>
 
-    <section class="panel">
-      <div class="panel-title">Calculator Settings</div>
+  <section class="panel">
+    <div class="panel-title">Calculator Settings</div>
 
-      <div class="field">
-        <label for="power">Power</label>
-        <input id="power" type="text" placeholder="Example: 4.34U">
-      </div>
+    <div class="field">
+      <label for="power">Power</label>
+      <input id="power" type="text" placeholder="Example: 4.34 kCF">
+    </div>
 
-      <div class="field">
-        <label for="multiplier">Total Coin Multiplier</label>
-        <input id="multiplier" type="text" placeholder="Example: 2.28t">
-      </div>
+    <div class="field">
+      <label for="multiplier">Total Coin Multiplier</label>
+      <input id="multiplier" type="text" placeholder="Example: 27.15 St">
+    </div>
 
-      <div class="field">
-        <label for="bonus">Coins From Selling (%)</label>
-        <input id="bonus" type="number" value="0" min="0">
-      </div>
+    <div class="field">
+      <label for="bonus">Coins From Selling (%)</label>
+      <input id="bonus" type="number" value="12" min="0">
+    </div>
 
-      <button class="calculate-btn" id="calculate">
-        Calculate!
-      </button>
-    </section>
+    <button class="calculate-btn" id="calculate">CALCULATE</button>
+    <div class="error" id="error"></div>
+  </section>
 
-    <section class="result-panel">
-      <div class="result-label">Estimated Coins</div>
-      <div class="result" id="result">0</div>
-    </section>
+  <section class="result-panel">
+    <div class="result-label">ESTIMATED COINS</div>
+    <div class="result" id="result">0</div>
+  </section>
 
-    <footer>
-      Timothy the chatgpt made website and uhhh i dont know
-    </footer>
-  </main>
+  <footer>SABER SIMULATOR CALCULATOR</footer>
+</main>
+
+<script>
+const units = [
+  "K","M","B","t","q","Q","s","S","o","n",
+  "d","U","D","T","Qt","Qd","Sd","St","O","N","v","c"
+];
+
+function suffixNumber(suffix) {
+  let value = 0;
+
+  for (const char of suffix) {
+    const digit = char.charCodeAt(0) - 64;
+    if (digit < 1 || digit > 26) return null;
+    value = value * 26 + digit;
+  }
+
+  return value;
+}
+
+function getTier(unit) {
+  const simpleIndex = units.indexOf(unit);
+
+  if (simpleIndex !== -1) return simpleIndex + 1;
+
+  if (!unit.startsWith("k")) return null;
+
+  const suffix = unit.slice(1);
+  if (!/^[A-Z]+$/.test(suffix)) return null;
+
+  const number = suffixNumber(suffix);
+  if (number === null) return null;
+
+  return 22 + number;
+}
+
+function parseValue(input) {
+  const match = input.trim().match(
+    /^(\d+(?:\.\d+)?)\s*([A-Za-z]+)?$/
+  );
+
+  if (!match) return null;
+
+  const amount = Number(match[1]);
+  const unit = match[2] || "";
+
+  if (!Number.isFinite(amount) || amount <= 0) return null;
+
+  const tier = unit === "" ? 0 : getTier(unit);
+
+  if (tier === null) return null;
+
+  return { amount, tier };
+}
+
+function normalize(amount, tier) {
+  while (amount >= 1000) {
+    amount /= 1000;
+    tier++;
+  }
+
+  while (amount < 1 && tier > 0) {
+    amount *= 1000;
+    tier--;
+  }
+
+  return { amount, tier };
+}
+
+function getUnit(tier) {
+  if (tier === 0) return "";
+
+  if (tier <= 22) return units[tier - 1];
+
+  let n = tier - 22;
+  let suffix = "";
+
+  while (n > 0) {
+    n--;
+    suffix = String.fromCharCode(65 + n % 26) + suffix;
+    n = Math.floor(n / 26);
+  }
+
+  return "k" + suffix;
+}
+
+function formatResult(amount, tier) {
+  const value = normalize(amount, tier);
+  return value.amount.toFixed(8).replace(/\.?0+$/, "") +
+    (getUnit(value.tier) ? " " + getUnit(value.tier) : "");
+}
+
+function calculate() {
+  const power = parseValue(document.getElementById("power").value);
+  const multiplier = parseValue(document.getElementById("multiplier").value);
+  const bonus = Number(document.getElementById("bonus").value);
+
+  const error = document.getElementById("error");
+  const result = document.getElementById("result");
+
+  error.style.display = "none";
+
+  if (!power || !multiplier) {
+    error.textContent = "Please enter valid Power and Multiplier values.";
+    error.style.display = "block";
+    return;
+  }
+
+  if (!Number.isFinite(bonus) || bonus < 0) {
+    error.textContent = "Please enter a valid selling bonus.";
+    error.style.display = "block";
+    return;
+  }
+
+  let amount = power.amount * multiplier.amount;
+  amount *= 1 + bonus / 100;
+
+  const tier = power.tier + multiplier.tier;
+  result.textContent = formatResult(amount, tier);
+}
+
+document.getElementById("calculate").addEventListener("click", calculate);
+
+document.querySelectorAll("input").forEach(input => {
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter") calculate();
+  });
+});
+</script>
 </body>
 </html>
