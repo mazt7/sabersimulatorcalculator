@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saber Simulator Calculator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #10131c;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .calculator {
+            width: 100%;
+            max-width: 440px;
+            background: #1b2030;
+            padding: 28px;
+            border-radius: 18px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 25px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #9ba5bb;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 8px;
+            color: #cbd3e4;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #39445d;
+            border-radius: 9px;
+            background: #111725;
+            color: white;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #647cf5;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 22px;
+            padding: 18px;
+            background: #111725;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .result-title {
+            color: #9ba5bb;
+            font-size: 14px;
+        }
+
+        .result-value {
+            font-size: 23px;
+            font-weight: bold;
+            margin-top: 10px;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <h1>Saber Simulator</h1>
+        <div class="subtitle">Coin Calculator</div>
+
+        <label>Power to Sell</label>
+        <input type="text" placeholder="Example: 4.34 kCF">
+
+        <label>Total Coin Multiplier</label>
+        <input type="text" placeholder="Example: 27.15 St">
+
+        <label>Coins from Selling (%)</label>
+        <input type="number" value="12">
+
+        <button>Calculate</button>
+
+        <div class="result">
+            <div class="result-title">Estimated Coins</div>
+            <div class="result-value">0</div>
+        </div>
+    </div>
+
+</body>
+</html>
