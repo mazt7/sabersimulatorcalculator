@@ -4,7 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Saber Simulator Calculator</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+
     <style>
         * {
             box-sizing: border-box;
@@ -13,106 +20,231 @@
         body {
             margin: 0;
             min-height: 100vh;
-            background: #10131c;
-            color: white;
-            font-family: Arial, sans-serif;
+            padding: 25px 15px;
+
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+
+            background: #f3edff;
+            color: #51436d;
+
+            font-family: 'Jua', sans-serif;
         }
 
         .calculator {
             width: 100%;
             max-width: 440px;
-            background: #1b2030;
-            padding: 28px;
-            border-radius: 18px;
+
+            padding: 30px;
+            border-radius: 25px;
+
+            background: #ffffff;
+
+            box-shadow: 0 12px 35px rgba(125, 95, 170, 0.13);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
         }
 
         h1 {
-            text-align: center;
-            font-size: 25px;
+            margin: 0;
+            font-size: 30px;
+            color: #8c6bd5;
+            letter-spacing: 0.5px;
         }
 
         .subtitle {
-            text-align: center;
-            color: #9ba5bb;
-            margin-bottom: 28px;
+            margin-top: 8px;
+            font-size: 15px;
+            color: #aa9bc7;
+        }
+
+        .decoration {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 21px;
         }
 
         label {
             display: block;
-            margin: 16px 0 8px;
-            color: #cbd3e4;
+            margin-bottom: 9px;
+            font-size: 16px;
+            color: #75628f;
         }
 
         input {
             width: 100%;
-            padding: 13px;
-            border: 1px solid #39445d;
-            border-radius: 9px;
-            background: #111725;
-            color: white;
-            font-size: 16px;
+            padding: 14px 15px;
+
+            border: 2px solid #e9dfff;
+            border-radius: 13px;
+
+            background: #faf8ff;
+            color: #51436d;
+
+            font-family: 'Jua', sans-serif;
+            font-size: 17px;
+
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #ad8be9;
+            background: #ffffff;
+        }
+
+        input::placeholder {
+            color: #c2b5d8;
         }
 
         button {
             width: 100%;
-            margin-top: 24px;
-            padding: 14px;
+            padding: 15px;
+
             border: none;
-            border-radius: 9px;
-            background: #647cf5;
+            border-radius: 14px;
+
+            background: #a88ae5;
             color: white;
-            font-size: 17px;
-            font-weight: bold;
+
+            font-family: 'Jua', sans-serif;
+            font-size: 19px;
+
             cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #9270d6;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: scale(0.98);
         }
 
         .result {
-            margin-top: 22px;
-            padding: 18px;
-            background: #111725;
-            border-radius: 12px;
+            margin-top: 24px;
+            padding: 22px 15px;
+
+            border-radius: 17px;
+            background: #f5f0ff;
+
             text-align: center;
         }
 
         .result-title {
-            color: #9ba5bb;
-            font-size: 14px;
+            font-size: 15px;
+            color: #9a86bd;
         }
 
         .result-value {
-            font-size: 23px;
-            font-weight: bold;
-            margin-top: 10px;
+            margin-top: 12px;
+
+            font-size: 25px;
+            color: #8964d0;
+
             overflow-wrap: anywhere;
+        }
+
+        .footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 13px;
+            color: #b3a5ca;
+        }
+
+        @media (max-width: 400px) {
+            .calculator {
+                padding: 23px 19px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <div class="calculator">
-        <h1>Saber Simulator</h1>
-        <div class="subtitle">Coin Calculator</div>
+    <main class="calculator">
 
-        <label>Power to Sell</label>
-        <input type="text" placeholder="Example: 4.34 kCF">
+        <header class="header">
+            <div class="decoration">✧･ﾟ: *✧･ﾟ:* 💜</div>
 
-        <label>Total Coin Multiplier</label>
-        <input type="text" placeholder="Example: 27.15 St">
+            <h1>Saber Simulator</h1>
 
-        <label>Coins from Selling (%)</label>
-        <input type="number" value="12">
+            <div class="subtitle">
+                Coin Calculator
+            </div>
+        </header>
 
-        <button>Calculate</button>
+        <section class="input-group">
+            <label for="power">
+                ⚔️ Power to Sell
+            </label>
 
-        <div class="result">
-            <div class="result-title">Estimated Coins</div>
-            <div class="result-value">0</div>
-        </div>
-    </div>
+            <input
+                type="text"
+                id="power"
+                placeholder="Example: 1.21U"
+            >
+        </section>
+
+        <section class="input-group">
+            <label for="multiplier">
+                ✨ Total Coin Multiplier
+            </label>
+
+            <input
+                type="text"
+                id="multiplier"
+                placeholder="Example: 2.28t"
+            >
+        </section>
+
+        <section class="input-group">
+            <label for="bonus">
+                💰 Coins from Selling (%)
+            </label>
+
+            <input
+                type="number"
+                id="bonus"
+                value="12"
+                min="0"
+            >
+        </section>
+
+        <button type="button" id="calculate">
+            Calculate ✨
+        </button>
+
+        <section class="result">
+
+            <div class="result-title">
+                Estimated Coins
+            </div>
+
+            <div class="result-value" id="result">
+                0
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            Made for Saber Simulator ♡
+        </footer>
+
+    </main>
 
 </body>
 </html>
