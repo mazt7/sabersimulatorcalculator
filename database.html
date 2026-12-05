@@ -1,1 +1,90 @@
-<span class="last-updated" data-file="database.html"></span>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Class Database - Saber Simulator Calculator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <header>
+      <h1>Saber Simulator Calculator</h1>
+      <p>Class Database</p>
+
+      <span class="last-updated" data-file="database.html">
+        Last updated: Loading...
+      </span>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab" data-page="index.html">Coin</button>
+      <button class="tab" data-page="class.html">Class</button>
+      <button class="tab active" data-page="database.html">Database</button>
+      <button class="tab" data-page="pet.html">Pet XP</button>
+    </nav>
+
+    <main>
+      <section class="panel">
+
+        <h2>Class Database</h2>
+
+        <p class="database-description">
+          All Saber Simulator classes and their prices.
+        </p>
+
+        <div class="database-info">
+          <span id="classCount">Loading classes...</span>
+        </div>
+
+        <div class="database-table-wrapper">
+          <table class="database-table">
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Class</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+
+            <tbody id="classTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <button id="prevPage" class="page-btn" aria-label="Previous page">
+            ‹
+          </button>
+
+          <span id="pageInfo">1 / 5</span>
+
+          <button id="nextPage" class="page-btn" aria-label="Next page">
+            ›
+          </button>
+        </div>
+
+      </section>
+    </main>
+
+    <footer>
+      <p>Saber Simulator Calculator</p>
+    </footer>
+
+  </div>
+
+  <script src="js/numbers.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/classes.js"></script>
+  <script src="js/database.js"></script>
+
+</body>
+</html>
