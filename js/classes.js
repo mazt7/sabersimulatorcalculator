@@ -220,6 +220,10 @@ Immortal|438kDQ
 Shadow Yeti|65.7kDR
 Frostblade|9.85kDS
 Gingerbread Knight|1.48kDT
+Class 217|222kDT
+Class 218|33.3kDU
+Class 219|4.99kDV
+Class 220|748kDV
 `;
 
 // Convert text data into calculator data
