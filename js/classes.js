@@ -223,6 +223,7 @@ Gingerbread Knight|1.48kDT
 `;
 
 // Convert text data into calculator data
+
 var classes = classData
   .trim()
   .split("\n")
@@ -233,7 +234,8 @@ var classes = classData
     return {
       number: index + 1,
       name: name.trim(),
-      price: parseValue(price.trim())
+      price: parseValue(price.trim(), true)
     };
   });
+
 
