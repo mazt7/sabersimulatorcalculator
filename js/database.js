@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  const ITEMS_PER_PAGE = 50;
+  const ITEMS_PER_PAGE = 20;
 
   let currentPage = 1;
 
