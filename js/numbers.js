@@ -88,10 +88,15 @@ function getUnit(tier) {
 
 function formatResult(value) {
   const normalized = normalize(value);
-  if (normalized.amount === 0) return "0";
 
-  return normalized.amount.toFixed(8).replace(/\.?0+$/, "") +
-    (getUnit(normalized.tier) ? " " + getUnit(normalized.tier) : "");
+  const amount = normalized.amount
+    .toFixed(2)
+    .replace(/\.?0+$/, "");
+
+  return amount +
+    (getUnit(normalized.tier)
+      ? " " + getUnit(normalized.tier)
+      : "");
 }
 
 function multiply(a, b) {
