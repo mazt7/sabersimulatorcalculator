@@ -44,32 +44,33 @@ header p {
   color: #9299ad;
   font-size: 15px;
 }
-
 /* ==============================
    NAVIGATION
 ============================== */
 
 .tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-wrap: nowrap;
+  gap: 6px;
   margin-bottom: 32px;
   padding: 8px;
   background: #11141d;
   border: 1px solid #252a38;
   border-radius: 14px;
+  overflow-x: auto;
 }
 
 .tab {
-  flex: 1;
-  min-width: 90px;
-  padding: 13px 16px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 13px 5px;
   border: none;
   border-radius: 9px;
   background: transparent;
   color: #9299ad;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: 0.2s;
 }
@@ -84,22 +85,16 @@ header p {
   color: white;
 }
 
-/* ==============================
-   PANEL
-============================== */
+@media (max-width: 600px) {
+  .tabs {
+    gap: 3px;
+    padding: 5px;
+  }
 
-.panel {
-  padding: 34px;
-  background: #11141d;
-  border: 1px solid #252a38;
-  border-radius: 18px;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
-}
-
-.panel h2 {
-  margin: 0 0 30px;
-  font-size: 21px;
-  font-weight: 700;
+  .tab {
+    padding: 12px 3px;
+    font-size: 11px;
+  }
 }
 
 /* ==============================
