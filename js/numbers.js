@@ -89,13 +89,19 @@ function getUnit(tier) {
 function formatResult(value) {
   const normalized = normalize(value);
 
-  const amount = normalized.amount
+  // 소수점 둘째 자리에서 반올림한 뒤 다시 정규화
+  const rounded = normalize({
+    amount: Math.round(normalized.amount * 100) / 100,
+    tier: normalized.tier
+  });
+
+  const amount = rounded.amount
     .toFixed(2)
     .replace(/\.?0+$/, "");
 
   return amount +
-    (getUnit(normalized.tier)
-      ? " " + getUnit(normalized.tier)
+    (getUnit(rounded.tier)
+      ? " " + getUnit(rounded.tier)
       : "");
 }
 
