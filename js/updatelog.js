@@ -1,1 +1,163 @@
 
+/* ==============================
+   UPDATE LOG
+============================== */
+
+// Add new updates at the TOP of this list.
+
+const updates = [
+  {
+    version: "v2.0.0",
+    date: "2026-12-05",
+    title: "More Calculator & Improvements",
+    features: [
+      "Added Pet XP Calculator."
+      "Added Class Price Datas."
+    ],
+    improvements: [
+      "Added Coins from Selling [EVENT]."
+      "Added Estimated Times. Let me know if Swing Cooldown is wrong!"],
+    fixes: ["There might have inaccurate Class Prices. Let me know if there's wrong Class prices!"]
+  },
+  {
+    version: "v1.1.1",
+    date: "2026-12-01",
+    title: "Bugfix and Class Calculator",
+    features: [
+      "Added Class Calculator"
+    ],
+    improvements: [],
+    fixes: ["Fixed Coins from Selling isn't working"]
+  },
+  {
+    version: "v1.0.0",
+    date: "2026-11-30",
+    title: "Release",
+    features: [
+      "Released Saber Simulator Calculator."
+    ],
+    improvements: [],
+    fixes: []
+  }
+];
+
+document.addEventListener("DOMContentLoaded", () => {
+  const updateList = document.getElementById("updateLogList");
+  const pagination = document.getElementById("updatePagination");
+
+  if (!updateList || !pagination) return;
+
+  const ITEMS_PER_PAGE = 10;
+  let currentPage = 1;
+
+  function createUpdateElement(update) {
+    const article = document.createElement("article");
+    article.className = "update-entry";
+
+    const heading = document.createElement("div");
+    heading.className = "update-heading";
+
+    const version = document.createElement("h3");
+    version.textContent = update.version;
+
+    const date = document.createElement("span");
+    date.textContent = update.date;
+
+    heading.append(version, date);
+    article.appendChild(heading);
+
+    const title = document.createElement("h4");
+    title.textContent = update.title;
+    article.appendChild(title);
+
+    addSection(article, "New Features", update.features);
+    addSection(article, "Improvements", update.improvements);
+    addSection(article, "Bug Fixes", update.fixes);
+
+    return article;
+  }
+
+  function addSection(parent, headingText, items) {
+    if (!items || items.length === 0) return;
+
+    const section = document.createElement("div");
+    section.className = "update-section";
+
+    const heading = document.createElement("h4");
+    heading.textContent = headingText;
+
+    const list = document.createElement("ul");
+
+    items.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      list.appendChild(li);
+    });
+
+    section.append(heading, list);
+    parent.appendChild(section);
+  }
+
+  function renderUpdates() {
+    updateList.innerHTML = "";
+    pagination.innerHTML = "";
+
+    if (updates.length === 0) {
+      updateList.textContent = "No updates available yet.";
+      return;
+    }
+
+    const totalPages = Math.ceil(updates.length / ITEMS_PER_PAGE);
+
+    currentPage = Math.min(currentPage, totalPages);
+
+    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    const end = start + ITEMS_PER_PAGE;
+
+    updates.slice(start, end).forEach(update => {
+      updateList.appendChild(createUpdateElement(update));
+    });
+
+    renderPagination(totalPages);
+  }
+
+  function renderPagination(totalPages) {
+    if (totalPages <= 1) return;
+
+    const previousButton = document.createElement("button");
+    previousButton.className = "tab";
+    previousButton.textContent = "Previous";
+    previousButton.disabled = currentPage === 1;
+
+    previousButton.addEventListener("click", () => {
+      if (currentPage > 1) {
+        currentPage--;
+        renderUpdates();
+      }
+    });
+
+    const pageInfo = document.createElement("span");
+    pageInfo.textContent = `Page ${currentPage} / ${totalPages}`;
+
+    const nextButton = document.createElement("button");
+    nextButton.className = "tab";
+    nextButton.textContent = "Next";
+    nextButton.disabled = currentPage === totalPages;
+
+    nextButton.addEventListener("click", () => {
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderUpdates();
+      }
+    });
+
+    pagination.append(
+      previousButton,
+      pageInfo,
+      nextButton
+    );
+  }
+
+  renderUpdates();
+});
+
