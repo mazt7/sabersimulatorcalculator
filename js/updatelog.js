@@ -6,6 +6,14 @@
 // Add new updates at the TOP of this list.
 
 const updates = [
+   {
+    version: "v2.0.1",
+    date: "2026-12-05",
+    title: "Fixed issues with multiple API requests",
+    features: [],
+    improvements: [],
+    fixes: ["Fixed Last Updated display issues during page navigation."]
+  },
   {
     version: "v2.0.0",
     date: "2026-12-05",
@@ -16,7 +24,8 @@ const updates = [
     ],
     improvements: [
       "Added Coins from Selling [EVENT]."
-      "Added Estimated Times. Let me know if Swing Cooldown is wrong!"],
+      "Added Estimated Times. Let me know if Swing Cooldown is wrong!"
+      "Added Page's last updated time."],
     fixes: ["There might have inaccurate Class Prices. Let me know if there's wrong Class prices!"]
   },
   {
