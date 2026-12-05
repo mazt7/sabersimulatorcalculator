@@ -4,6 +4,7 @@
 ============================== */
 
 const SWING_INTERVAL = 0.3;
+const UPDATE_CACHE_DURATION = 30 * 60 * 1000;
 
 
 /* ==============================
@@ -52,7 +53,8 @@ function hideError(element) {
 
 
 /* ==============================
-   LAST UPDATED TIME (GITHUB API)
+   LAST UPDATED TIME
+   GITHUB API + LOCAL STORAGE CACHE
 ============================== */
 
 async function loadLastUpdated() {
@@ -62,8 +64,45 @@ async function loadLastUpdated() {
 
   for (const element of elements) {
     const file = element.dataset.file;
+    const cacheKey = "lastUpdated_" + file;
 
-    element.textContent = "Last updated: Loading...";
+    let cachedData = null;
+
+    // Load cached date
+    try {
+      cachedData = JSON.parse(
+        localStorage.getItem(cacheKey) || "null"
+      );
+    } catch (error) {
+      console.error("Failed to read update cache:", error);
+    }
+
+    // Check cache validity
+    const cacheAge = cachedData
+      ? Date.now() - cachedData.timestamp
+      : Infinity;
+
+    const cacheIsValid =
+      cachedData &&
+      cachedData.date &&
+      cacheAge >= 0 &&
+      cacheAge < UPDATE_CACHE_DURATION;
+
+    // Use valid cache without API request
+    if (cacheIsValid) {
+      element.textContent =
+        `Last updated: ${cachedData.date} EST`;
+
+      continue;
+    }
+
+    // Show old cached date while refreshing
+    if (cachedData && cachedData.date) {
+      element.textContent =
+        `Last updated: ${cachedData.date} EST`;
+    } else {
+      element.textContent = "Last updated: Loading...";
+    }
 
     try {
       const apiURL =
@@ -105,8 +144,23 @@ async function loadLastUpdated() {
         hourCycle: "h23"
       }).format(date);
 
+      const displayDate = formattedDate;
+
+      // Save new date to localStorage
+      try {
+        localStorage.setItem(
+          cacheKey,
+          JSON.stringify({
+            date: displayDate,
+            timestamp: Date.now()
+          })
+        );
+      } catch (error) {
+        console.error("Failed to save update cache:", error);
+      }
+
       element.textContent =
-        `Last updated: ${formattedDate} EST`;
+        `Last updated: ${displayDate} EST`;
 
     } catch (error) {
       console.error(
@@ -114,7 +168,13 @@ async function loadLastUpdated() {
         error
       );
 
-      element.textContent = "Last updated: Unavailable";
+      // Use old cached date if API request fails
+      if (cachedData && cachedData.date) {
+        element.textContent =
+          `Last updated: ${cachedData.date} EST`;
+      } else {
+        element.textContent = "Last updated: Unavailable";
+      }
     }
   }
 }
@@ -194,4 +254,3 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 })();
-
