@@ -1,1 +1,157 @@
-<span class="last-updated" data-file="pet.html"></span>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pet XP Calculator - Saber Simulator Calculator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <header>
+      <h1>Saber Simulator Calculator</h1>
+      <p>Pet XP Calculator</p>
+
+      <span class="last-updated" data-file="pet.html">
+        Last updated: Loading...
+      </span>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab" data-page="index.html">Coin</button>
+      <button class="tab" data-page="class.html">Class</button>
+      <button class="tab" data-page="database.html">Database</button>
+      <button class="tab active" data-page="pet.html">Pet XP</button>
+    </nav>
+
+    <main>
+      <section class="panel">
+
+        <h2>Pet XP Calculator</h2>
+
+        <p class="pet-description">
+          Calculate the XP required to level up your pet.
+        </p>
+
+        <div class="input-group">
+          <label for="currentPetLevel">Current Pet Level</label>
+          <input
+            type="number"
+            id="currentPetLevel"
+            min="0"
+            step="1"
+            value="0"
+            placeholder="Enter current level"
+          >
+        </div>
+
+        <div class="input-group">
+          <label for="currentPetXP">Owned XP</label>
+          <input
+            type="text"
+            id="currentPetXP"
+            value="0"
+            placeholder="e.g. 8753"
+          >
+        </div>
+
+        <div class="input-group">
+          <label for="currentStrength">Current Strength</label>
+          <input type="text" id="currentStrength" placeholder="e.g. 582.01M">
+        </div>
+
+        <div class="input-group">
+          <label for="currentCoin">Current Coin</label>
+          <input type="text" id="currentCoin" placeholder="e.g. 669.31M">
+        </div>
+
+        <div class="input-group">
+          <label for="currentCrown">Current Crown</label>
+          <input type="text" id="currentCrown" placeholder="e.g. 36.11M">
+        </div>
+
+        <div class="input-group">
+          <label for="targetPetLevel">Target Pet Level</label>
+          <input
+            type="number"
+            id="targetPetLevel"
+            min="0"
+            step="1"
+            value="100"
+            placeholder="Enter target level"
+          >
+        </div>
+
+        <button id="calculatePet" class="calculate-btn">
+          Calculate
+        </button>
+
+        <p id="petError" class="error-message"></p>
+
+      </section>
+
+      <section class="panel result-panel">
+
+        <h2>Results</h2>
+
+        <div class="result-item">
+          <span>Total XP Required</span>
+          <strong id="totalPetXP">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Owned XP</span>
+          <strong id="ownedPetXP">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Remaining XP</span>
+          <strong id="remainingPetXP">-</strong>
+        </div>
+
+        <div class="result-divider"></div>
+
+        <div class="result-item">
+          <span>Current Pet Stat</span>
+          <strong id="currentStatResult">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Target Pet Stat</span>
+          <strong id="targetStatResult">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Stat Increase</span>
+          <strong id="statIncrease">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Stat Increase (%)</span>
+          <strong id="statIncreasePercent">-</strong>
+        </div>
+
+      </section>
+    </main>
+
+    <footer>
+      <p>Saber Simulator Calculator</p>
+    </footer>
+
+  </div>
+
+  <script src="js/numbers.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pet.js"></script>
+
+</body>
+</html>
