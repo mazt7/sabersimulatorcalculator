@@ -1,253 +1,303 @@
 
+/* ==============================
+   GLOBAL
+============================== */
+
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
-  min-height: 100vh;
+  margin: 0;
+  padding: 0;
   background: #090b10;
   color: #e8eaf2;
-  font-family: Inter, sans-serif;
-  padding: 40px 20px;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
 }
 
 .container {
-  max-width: 650px;
-  margin: auto;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px 60px;
 }
+
+/* ==============================
+   HEADER
+============================== */
 
 header {
-  margin-bottom: 30px;
+  text-align: center;
+  margin-bottom: 36px;
 }
 
-.logo {
-  color: #818cf8;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  margin-bottom: 12px;
+header h1 {
+  margin: 0 0 12px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
 }
 
-h1 {
-  font-size: 32px;
-  font-weight: 800;
+header p {
+  margin: 0;
+  color: #9299ad;
+  font-size: 15px;
 }
 
-.subtitle {
-  color: #777f91;
-  font-size: 14px;
-  margin-top: 9px;
-}
+/* ==============================
+   NAVIGATION
+============================== */
 
 .tabs {
   display: flex;
-  gap: 8px;
-  margin-bottom: 18px;
-  padding: 5px;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+  padding: 8px;
   background: #11141d;
   border: 1px solid #252a38;
-  border-radius: 10px;
+  border-radius: 14px;
 }
 
 .tab {
   flex: 1;
-  padding: 13px 8px;
+  min-width: 90px;
+  padding: 13px 16px;
   border: none;
-  border-radius: 7px;
+  border-radius: 9px;
   background: transparent;
-  color: #858da0;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
+  color: #9299ad;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+  transition: 0.2s;
+}
+
+.tab:hover {
+  background: #1b2030;
+  color: #e8eaf2;
 }
 
 .tab.active {
-  background: #29294b;
-  color: #a5b4fc;
+  background: #6366f1;
+  color: white;
 }
+
+/* ==============================
+   PANEL
+============================== */
 
 .panel {
+  padding: 34px;
   background: #11141d;
   border: 1px solid #252a38;
-  border-radius: 12px;
-  padding: 28px;
-  margin-bottom: 18px;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
 }
 
-.panel-title {
-  font-size: 14px;
+.panel h2 {
+  margin: 0 0 30px;
+  font-size: 21px;
   font-weight: 700;
-  color: #a5b4fc;
-  letter-spacing: 1px;
-  margin-bottom: 24px;
 }
 
-.field {
-  margin-bottom: 21px;
+/* ==============================
+   INPUTS
+============================== */
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 26px;
 }
 
-label {
-  display: block;
-  color: #a0a7b8;
-  font-size: 13px;
+.input-group label {
+  color: #c7ccda;
+  font-size: 14px;
   font-weight: 600;
-  margin-bottom: 9px;
 }
 
-input, select {
+.input-group input,
+.input-group select {
   width: 100%;
-  height: 48px;
-  padding: 0 15px;
-  border: 1px solid #303648;
-  border-radius: 7px;
-  background: #0b0e15;
-  color: white;
+  min-height: 48px;
+  padding: 13px 15px;
+  background: #090c14;
+  border: 1px solid #30364a;
+  border-radius: 10px;
+  color: #e8eaf2;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 14px;
   outline: none;
+  transition: 0.2s;
 }
 
-select {
-  cursor: pointer;
-}
-
-select option {
-  background: #11141d;
-}
-
-input:focus, select:focus {
+.input-group input:focus,
+.input-group select:focus {
   border-color: #818cf8;
-  box-shadow: 0 0 0 3px #818cf822;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.12);
 }
 
-input::placeholder {
-  color: #535b6d;
+.input-group input::placeholder {
+  color: #626a80;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+button {
+  font-family: inherit;
 }
 
 .calculate-btn {
   width: 100%;
-  height: 50px;
+  min-height: 50px;
+  margin-top: 8px;
+  margin-bottom: 10px;
+  padding: 14px;
   border: none;
-  border-radius: 7px;
-  background: linear-gradient(100deg, #6366f1, #8b5cf6);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6366f1, #818cf8);
   color: white;
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
+  transition: 0.2s;
 }
 
 .calculate-btn:hover {
-  filter: brightness(1.15);
+  filter: brightness(1.12);
+  transform: translateY(-1px);
 }
 
-.result-panel {
-  background: linear-gradient(135deg, #17182b, #11141d);
-  border: 1px solid #45417d;
-  border-radius: 12px;
-  padding: 25px;
-  margin-bottom: 15px;
+.calculate-btn:active {
+  transform: translateY(0);
 }
 
-.result-label {
-  color: #a5a7c5;
+/* ==============================
+   ERROR
+============================== */
+
+.error {
+  margin: 14px 0;
+  padding: 13px 15px;
+  background: #351b25;
+  border: 1px solid #713344;
+  border-radius: 9px;
+  color: #fda4af;
   font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 12px;
 }
 
-.result {
+/* ==============================
+   RESULT BOX
+============================== */
+
+.result-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 24px;
+  background: #171b29;
+  border: 1px solid #30364d;
+  border-radius: 14px;
+}
+
+.result-box span {
   color: #a5b4fc;
-  font-size: 30px;
-  font-weight: 800;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.result-box strong {
+  color: #c7d2fe;
+  font-size: 25px;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
-.result-sub {
-  color: #858da0;
-  font-size: 13px;
-  margin-top: 9px;
-}
-
-.error {
-  color: #f87171;
-  font-size: 13px;
-  margin-top: 12px;
-  display: none;
-}
-
-.hidden {
-  display: none !important;
-}
-
-footer {
-  text-align: center;
-  color: #555d6e;
-  font-size: 12px;
-  margin-top: 30px;
-}
-
-@media (max-width: 480px) {
-  body {
-    padding: 25px 15px;
-  }
-
-  h1 {
-    font-size: 26px;
-  }
-
-  .panel, .result-panel {
-    padding: 22px;
-  }
-
-  .result {
-    font-size: 25px;
-  }
-}
-
-
 /* ==============================
-   SPACING IMPROVEMENTS
+   COIN RESULT CARD
 ============================== */
 
-.container {
-  padding-top: 32px;
-  padding-bottom: 40px;
+.coin-result-card {
+  gap: 15px;
+  margin-top: 32px;
+  padding: 28px 24px;
+  background: linear-gradient(145deg, #191f35, #121522);
+  border: 1px solid #3a4264;
+  border-radius: 16px;
+  text-align: center;
 }
 
-header {
-  margin-bottom: 28px;
+.coin-result-card .result-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  color: #a5b4fc;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.tabs {
-  margin-bottom: 28px;
-  gap: 10px;
+.coin-result-card strong {
+  display: block;
+  color: #c7d2fe;
+  font-size: 30px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-.panel {
-  padding: 28px;
+.coin-result-card p {
+  margin: 0;
+  color: #858ba3;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
-.input-group {
-  margin-bottom: 22px;
-}
-
-.input-group input {
-  margin-top: 9px;
-}
-
-.calculate-btn {
-  margin-top: 8px;
-  margin-bottom: 20px;
-}
-
-.result-box {
-  margin-top: 22px;
-  padding: 22px;
-}
+/* ==============================
+   FOOTER
+============================== */
 
 footer {
-  margin-top: 36px;
+  margin-top: 42px;
+  text-align: center;
+  color: #626a80;
+  font-size: 12px;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 600px) {
+  .container {
+    padding: 30px 16px 40px;
+  }
+
+  header h1 {
+    font-size: 24px;
+  }
+
+  .panel {
+    padding: 24px 19px;
+  }
+
+  .tabs {
+    gap: 7px;
+    padding: 6px;
+  }
+
+  .tab {
+    min-width: 70px;
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .coin-result-card strong {
+    font-size: 24px;
+  }
 }
