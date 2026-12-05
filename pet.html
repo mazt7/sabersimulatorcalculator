@@ -63,7 +63,15 @@
             placeholder="e.g. 8753"
           >
         </div>
-
+        <div class="input-group">
+          <label for="petXPMultiplier">Pet XP Multiplier</label>
+          <input
+            type="text"
+            id="petXPMultiplier"
+            value="1"
+            placeholder="e.g. 1.05"
+           >
+        </div>
         <div class="input-group">
           <label for="currentStrength">Current Strength</label>
           <input type="text" id="currentStrength" placeholder="e.g. 582.01M">
@@ -117,7 +125,17 @@
           <span>Remaining XP</span>
           <strong id="remainingPetXP">-</strong>
         </div>
+        
+        <div class="result-item">
+          <span>Total Time [This is inaccurate if you afk Boss or Element]</span>
+          <strong id="totalPetTime">-</strong>
+        </div>
 
+        <div class="result-item">
+          <span>Remaining Time [This is inaccurate If you afk Boss or Element]</span>
+          <strong id="remainingPetTime">-</strong>
+        </div>
+        
         <div class="result-divider"></div>
 
         <h3>Target Pet Stats</h3>
