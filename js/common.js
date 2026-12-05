@@ -46,3 +46,61 @@ function hideError(element) {
   element.textContent = "";
   element.style.display = "none";
 }
+
+
+/* ==============================
+   LAST UPDATED TIME (GITHUB API)
+============================== */
+
+(async function loadLastUpdated() {
+  const elements = document.querySelectorAll(".last-updated[data-file]");
+
+  for (const element of elements) {
+    const file = element.dataset.file;
+
+    element.textContent = "Last updated: Loading...";
+
+    try {
+      const apiURL =
+        `https://api.github.com/repos/mazt7/sabersimulatorcalculator/commits?path=${encodeURIComponent(file)}&per_page=1`;
+
+      const response = await fetch(apiURL, {
+        headers: {
+          Accept: "application/vnd.github+json"
+        },
+        cache: "no-store"
+      });
+
+      if (!response.ok) {
+        throw new Error("GitHub API error");
+      }
+
+      const commits = await response.json();
+
+      if (!commits.length) {
+        element.textContent = "Last updated: No data";
+        continue;
+      }
+
+      const date = new Date(
+        commits[0].commit.committer.date
+      );
+
+      const formattedDate = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Etc/GMT+5",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23"
+      }).format(date);
+
+      element.textContent = `Last updated: ${formattedDate} EST`;
+
+    } catch (error) {
+      console.error("Failed to load update time:", error);
+      element.textContent = "Last updated: Unavailable";
+    }
+  }
+})();
