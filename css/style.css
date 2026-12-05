@@ -477,3 +477,18 @@ footer {
   opacity: 0.35;
   cursor: not-allowed;
 }
+
+/* ==============================
+   FOOTER CREDIT
+============================== */
+
+footer {
+  text-align: center;
+}
+
+footer .credit {
+  margin: 6px 0;
+  color: #737b91;
+  font-size: 12px;
+  line-height: 1.6;
+}
