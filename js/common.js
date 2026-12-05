@@ -5,6 +5,7 @@
 
 const SWING_INTERVAL = 0.3;
 
+
 /* ==============================
    PAGE NAVIGATION
 ============================== */
@@ -19,6 +20,7 @@ document.querySelectorAll("[data-page]").forEach(button => {
   });
 });
 
+
 /* ==============================
    ENTER KEY SUPPORT
 ============================== */
@@ -32,6 +34,7 @@ function setupEnterKey(callback) {
     });
   });
 }
+
 
 /* ==============================
    ERROR MESSAGE
@@ -52,8 +55,10 @@ function hideError(element) {
    LAST UPDATED TIME (GITHUB API)
 ============================== */
 
-(async function loadLastUpdated() {
-  const elements = document.querySelectorAll(".last-updated[data-file]");
+async function loadLastUpdated() {
+  const elements = document.querySelectorAll(
+    ".last-updated[data-file]"
+  );
 
   for (const element of elements) {
     const file = element.dataset.file;
@@ -72,7 +77,7 @@ function hideError(element) {
       });
 
       if (!response.ok) {
-        throw new Error("GitHub API error");
+        throw new Error(`GitHub API error: ${response.status}`);
       }
 
       const commits = await response.json();
@@ -86,6 +91,10 @@ function hideError(element) {
         commits[0].commit.committer.date
       );
 
+      if (Number.isNaN(date.getTime())) {
+        throw new Error("Invalid commit date");
+      }
+
       const formattedDate = new Intl.DateTimeFormat("en-US", {
         timeZone: "Etc/GMT+5",
         year: "numeric",
@@ -96,11 +105,25 @@ function hideError(element) {
         hourCycle: "h23"
       }).format(date);
 
-      element.textContent = `Last updated: ${formattedDate} EST`;
+      element.textContent =
+        `Last updated: ${formattedDate} EST`;
 
     } catch (error) {
-      console.error("Failed to load update time:", error);
+      console.error(
+        `Failed to load update time for ${file}:`,
+        error
+      );
+
       element.textContent = "Last updated: Unavailable";
     }
   }
-})();
+}
+
+
+/* ==============================
+   INITIALIZATION
+============================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadLastUpdated();
+});
