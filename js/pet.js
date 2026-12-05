@@ -1,3 +1,4 @@
+
 /* ==============================
    PET XP CALCULATOR
 ============================== */
@@ -16,6 +17,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function formatXP(value) {
     return Math.round(value).toLocaleString("en-US");
+  }
+
+  function formatTime(seconds) {
+    seconds = Math.ceil(seconds);
+
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const remainingSeconds = seconds % 60;
+
+    if (hours > 0) {
+      return `${hours.toLocaleString("en-US")}h ${minutes}m ${remainingSeconds}s`;
+    }
+
+    if (minutes > 0) {
+      return `${minutes}m ${remainingSeconds}s`;
+    }
+
+    return `${remainingSeconds}s`;
   }
 
   function setResult(id, value) {
@@ -45,6 +64,10 @@ document.addEventListener("DOMContentLoaded", () => {
       true
     );
 
+    const xpMultiplier = Number(
+      getElement("petXPMultiplier").value
+    );
+
     const strength = parseValue(getElement("currentStrength").value);
     const coin = parseValue(getElement("currentCoin").value);
     const crown = parseValue(getElement("currentCrown").value);
@@ -61,6 +84,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!ownedXP || !strength || !coin || !crown) {
       showError(error, "Please enter valid XP and all three pet stats.");
+      return;
+    }
+
+    if (
+      !Number.isFinite(xpMultiplier) ||
+      xpMultiplier <= 0
+    ) {
+      showError(error, "Please enter a valid XP multiplier.");
       return;
     }
 
@@ -83,6 +114,17 @@ document.addEventListener("DOMContentLoaded", () => {
       totalRequiredXP - ownedXPNumber
     );
 
+    const totalSwings = Math.ceil(
+      totalRequiredXP / xpMultiplier
+    );
+
+    const remainingSwings = Math.ceil(
+      remainingXP / xpMultiplier
+    );
+
+    const totalTime = totalSwings * SWING_INTERVAL;
+    const remainingTime = remainingSwings * SWING_INTERVAL;
+
     const targetStrength = calculateStat(
       strength, currentLevel, targetLevel
     );
@@ -98,6 +140,12 @@ document.addEventListener("DOMContentLoaded", () => {
     setResult("totalPetXP", formatXP(totalRequiredXP));
     setResult("ownedPetXP", formatResult(ownedXP));
     setResult("remainingPetXP", formatXP(remainingXP));
+
+    setResult("totalPetSwings", formatXP(totalSwings));
+    setResult("remainingPetSwings", formatXP(remainingSwings));
+
+    setResult("totalPetTime", formatTime(totalTime));
+    setResult("remainingPetTime", formatTime(remainingTime));
 
     setResult("targetStrength", formatResult(targetStrength));
     setResult("targetCoin", formatResult(targetCoin));
