@@ -127,3 +127,71 @@ async function loadLastUpdated() {
 document.addEventListener("DOMContentLoaded", () => {
   loadLastUpdated();
 });
+
+
+/* ==============================
+   AUTO SAVE INPUT VALUES
+============================== */
+
+(function () {
+  const STORAGE_KEY =
+    "saberCalculator_" + window.location.pathname;
+
+  function saveInputs() {
+    const saved = {};
+
+    document.querySelectorAll(
+      "input[id], select[id], textarea[id]"
+    ).forEach(element => {
+      if (element.type === "checkbox") {
+        saved[element.id] = element.checked;
+      } else {
+        saved[element.id] = element.value;
+      }
+    });
+
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(saved)
+      );
+    } catch (error) {
+      console.error("Failed to save inputs:", error);
+    }
+  }
+
+  function loadInputs() {
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "{}"
+      );
+
+      document.querySelectorAll(
+        "input[id], select[id], textarea[id]"
+      ).forEach(element => {
+        if (!(element.id in saved)) return;
+
+        if (element.type === "checkbox") {
+          element.checked = saved[element.id];
+        } else {
+          element.value = saved[element.id];
+        }
+      });
+
+    } catch (error) {
+      console.error("Failed to load inputs:", error);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    loadInputs();
+
+    document.querySelectorAll(
+      "input[id], select[id], textarea[id]"
+    ).forEach(element => {
+      element.addEventListener("input", saveInputs);
+      element.addEventListener("change", saveInputs);
+    });
+  });
+})();
+
