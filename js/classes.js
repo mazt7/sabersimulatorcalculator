@@ -9,76 +9,76 @@ Apprentice|2M
 Soldier|150M
 Paladin|11.25B
 Assassin|843.75B
-Warrior|63.281t
+Warrior|63.28t
 Warlord|474.6t
 Berserker|3.56q
-Saber|26.697q
-Cyborg|200.226q
-Master|1.502Q
-Titan|11.263Q
-Phantom|84.47Q
-Shadow|633.527Q
-Ghoul|4.751s
-Tempest|166.301s
-Elementalist|5.821S
-Beast|203.719S
-Dark Ninja|10.186o
-Warlock|509.296o
-Overlord|25.465n
-Demigod|1.273d
-ArchAngel|63.662d
-Wraith|3.183U
-Deity|159.155U
-Nemesis|7.958D
-Executioner|397.888D
-Terminator|19.894T
-Colossus|994.719T
-Zeus|49.736Qt
-Elf|2.487Qd
+Saber|26.7q
+Cyborg|200q
+Master|1.5Q
+Titan|11.2Q
+Phantom|84.5Q
+Shadow|634Q
+Ghoul|4.75s
+Tempest|166.3s
+Elementalist|5.82S
+Beast|203.72S
+Dark Ninja|10.19o
+Warlock|509.3o
+Overlord|25.46n
+Demigod|1.27d
+Archangel|63.66d
+Wraith|3.18U
+Deity|159.16U
+Nemesis|7.96D
+Executioner|397.89D
+Terminator|19.89T
+Colossus|994.72T
+Zeus|49.74Qt
+Elf|2.49Qd
 Santa|124.34Qd
-Corruptor|6.217Sd
+Corruptor|6.22Sd
 Prestige|310.85Sd
 Caster|15.54St
-Cyclops|777.125St
-King|38.856O
-Hacker|1.943N
-Angel|97.141N
-Minotaur|4.857v
-Cerberus|242.851v
-Yeti|12.143c
-Samurai|607.129c
-Baron|30.356kA
-Detective|1.518kB
-Red Baron|75.981kB
-Witch|3.795kC
-Gladiator|189.728kC
-Purple Baron|9.486kD
-Guard|711.479kD
-Shadow Titan|53.361kE
-Superhuman|4.002kF
-Brain|300.155kF
-Shadow Guard|22.512kG
-Shadow Gladiator|1.688kH
-Red Elf|126.628kH
-Gingerbread|9.497kI
-Ninja Warrior|712.282kI
-Snowman|53.421kJ
-Lord Of Death|4.007kK
-Demonic|300.494kK
-Alien|22.537kL
+Cyclops|777.12St
+King|38.86O
+Hacker|1.94N
+Angel|97.14N
+Minotaur|4.86v
+Cerberus|242.85v
+Yeti|12.14c
+Samurai|607.13c
+Baron|30.35kA
+Detective|1.52kB
+Red Baron|75.89kB
+Witch|3.79kC
+Gladiator|189.73kC
+Purple Baron|9.49kD
+Guard|711.48kD
+Shadow Titan|53.36kE
+Superhuman|4kF
+Brain|300.16kF
+Shadow Guard|22.51kG
+Shadow Gladiator|1.69kH
+Red Elf|126.63kH
+Gingerbread|9.5kI
+Ninja Warrior|712.28kI
+Snowman|53.42kJ
+Lord Of Death|4.01kK
+Demonic|300.49kK
+Alien|22.54kL
 Ghost|1.69kM
-Dracula|253.542kM
-Golem|38.031kN
-Dragon|5.705kO
-Spirit|855.704kO
-Pharaoh|128.356kP
-Mummy|19.253kQ
-Ape|2.888kR
+Dracula|253.54kM
+Golem|38.03kN
+Dragon|5.7kO
+Spirit|855.7kO
+Pharaoh|128.36kP
+Mummy|19.25kQ
+Ape|2.89kR
 Robot|433.2kR
 Goblin|64.98kS
-Techno|9.747kT
-Golden Warrior|1.462kU
-Golden Royalty|219.307kU
+Techno|9.75kT
+Golden Warrior|1.46kU
+Golden Royalty|219.31kU
 Demonic Imp|32.9kV
 Anubis|4.93kW
 Illuminati|740.2kW
@@ -100,18 +100,18 @@ Chimera|324kAH
 Kitsune|48.6kAI
 Odin|7.29kAJ
 Cowboy|1.09kAK
-Undead|164.03kAK
+Undead|164kAK
 Satyr|24.6kAL
 Hermes|3.69kAM
-Hades|553.50kAM
+Hades|554kAM
 Faun|83.1kAN
 Giant|12.5kAO
 Ignivar|1.87kAP
-Aviator|280.5kAP
-Astronaut|42.75kAQ
+Aviator|280kAP
+Astronaut|42.1kAQ
 Poseidon|6.31kAR
-Fallen Angel|946.5kAR
-Gargoyle|141.9kAS
+Fallen Angel|946kAR
+Gargoyle|142kAS
 Necromancer|21.3kAT
 Sentinel|3.19kAU
 Reaper|479kAU
@@ -156,10 +156,10 @@ Cupid|23.5kBW
 Mecha|3.53kBX
 Fallen Reaper|530kBX
 Ogre|79.4kBY
-Chaos Emperor|11.89kBZ
+Chaos Emperor|11.9kBZ
 Wildebeest|1.79kCA
 Green Baron|268kCA
-Cursed Mecha|40.19kCB
+Cursed Mecha|40.2kCB
 Torch|6.03kCC
 Moai|904.5kCC
 Cursed Mage|135.69kCD
