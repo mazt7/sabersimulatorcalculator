@@ -207,3 +207,47 @@ footer {
   }
 }
 
+
+/* ==============================
+   SPACING IMPROVEMENTS
+============================== */
+
+.container {
+  padding-top: 32px;
+  padding-bottom: 40px;
+}
+
+header {
+  margin-bottom: 28px;
+}
+
+.tabs {
+  margin-bottom: 28px;
+  gap: 10px;
+}
+
+.panel {
+  padding: 28px;
+}
+
+.input-group {
+  margin-bottom: 22px;
+}
+
+.input-group input {
+  margin-top: 9px;
+}
+
+.calculate-btn {
+  margin-top: 8px;
+  margin-bottom: 20px;
+}
+
+.result-box {
+  margin-top: 22px;
+  padding: 22px;
+}
+
+footer {
+  margin-top: 36px;
+}
