@@ -1,3 +1,67 @@
-<button class="tab active" data-page="updatelog.html">
-  Update Log
-</button>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Update Log - Saber Simulator Calculator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>Saber Simulator Calculator</h1>
+      <p>Update Log</p>
+
+      <span class="last-updated" data-file="updatelog.html">
+        Last updated: Loading...
+      </span>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab" data-page="index.html">Coin</button>
+      <button class="tab" data-page="class.html">Class</button>
+      <button class="tab" data-page="database.html">Database</button>
+      <button class="tab" data-page="pet.html">Pet XP</button>
+      <button class="tab active" data-page="updatelog.html">Update Log</button>
+    </nav>
+
+    <main>
+      <section class="panel">
+
+        <h2>Update History</h2>
+
+        <p>
+          Here you can check the latest updates and changes
+          to Saber Simulator Calculator.
+        </p>
+
+        <div id="updateLogList">
+          <p>Loading updates...</p>
+        </div>
+
+        <div id="updatePagination" class="pagination"></div>
+
+      </section>
+    </main>
+
+    <footer>
+      <p>Saber Simulator Calculator</p>
+    </footer>
+
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/updatelog.js"></script>
+
+</body>
+</html>
