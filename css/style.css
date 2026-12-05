@@ -409,3 +409,71 @@ footer {
   }
 }
 
+
+/* ==============================
+   UPDATE LOG
+============================== */
+
+.update-entry {
+  padding: 22px 0;
+  border-bottom: 1px solid #252a38;
+}
+
+.update-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.update-heading h3 {
+  margin: 0;
+  color: #818cf8;
+  font-size: 18px;
+}
+
+.update-heading span {
+  color: #9299ad;
+  font-size: 13px;
+}
+
+.update-entry > h4 {
+  margin: 14px 0;
+  font-size: 16px;
+}
+
+.update-section {
+  margin-top: 16px;
+}
+
+.update-section h4 {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #c4c9d8;
+}
+
+.update-section ul {
+  padding-left: 22px;
+  margin: 0;
+  color: #9299ad;
+  line-height: 1.8;
+}
+
+#updatePagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+#updatePagination span {
+  color: #9299ad;
+  font-size: 13px;
+}
+
+#updatePagination button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
