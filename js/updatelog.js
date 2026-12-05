@@ -6,42 +6,49 @@
 // Add new updates at the TOP of this list.
 
 const updates = [
-   {
+  {
     version: "v2.0.1",
     date: "2026-12-05",
-    title: "Fixed issues with multiple API requests",
+    title: "Fixed Issues with Multiple API Requests",
     features: [],
     improvements: [],
-    fixes: ["Fixed Last Updated display issues during page navigation."]
+    fixes: [
+      "Fixed Last Updated display issues during page navigation."
+    ]
   },
   {
     version: "v2.0.0",
     date: "2026-12-05",
-    title: "More Calculator & Improvements",
+    title: "Major Calculator Update",
     features: [
-      "Added Pet XP Calculator."
-      "Added Class Price Datas."
+      "Added Pet XP Calculator.",
+      "Added Class Price Database."
     ],
     improvements: [
-      "Added Coins from Selling [EVENT]."
-      "Added Estimated Times. Let me know if Swing Cooldown is wrong!"
-      "Added Page's last updated time."],
-    fixes: ["There might have inaccurate Class Prices. Let me know if there's wrong Class prices!"]
+      "Added Coins from Selling [EVENT].",
+      "Added Estimated Time Calculations. Let me know if the Swing Cooldown is incorrect!",
+      "Added Last Updated timestamps to each page."
+    ],
+    fixes: [
+      "Some class prices may be inaccurate. Please let me know if you find any incorrect prices!"
+    ]
   },
   {
     version: "v1.1.1",
     date: "2026-12-01",
-    title: "Bugfix and Class Calculator",
+    title: "Bug Fixes and Class Calculator",
     features: [
-      "Added Class Calculator"
+      "Added Class Calculator."
     ],
     improvements: [],
-    fixes: ["Fixed Coins from Selling isn't working"]
+    fixes: [
+      "Fixed an issue where Coins from Selling was not working."
+    ]
   },
   {
     version: "v1.0.0",
     date: "2026-11-30",
-    title: "Release",
+    title: "Initial Release",
     features: [
       "Released Saber Simulator Calculator."
     ],
@@ -169,4 +176,3 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderUpdates();
 });
-
