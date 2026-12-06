@@ -19,25 +19,34 @@ document.addEventListener("DOMContentLoaded", () => {
      DATABASE TAB SWITCHING
   ============================== */
 
-  function showTab(type) {
+  if (
+    classTab &&
+    masteryTab &&
+    classDatabase &&
+    masteryDatabase
+  ) {
 
-    const showClass = type === "class";
+    function showTab(type) {
 
-    classDatabase.hidden = !showClass;
-    masteryDatabase.hidden = showClass;
+      const showClass = type === "class";
 
-    classTab.classList.toggle("active", showClass);
-    masteryTab.classList.toggle("active", !showClass);
+      classDatabase.hidden = !showClass;
+      masteryDatabase.hidden = showClass;
+
+      classTab.classList.toggle("active", showClass);
+      masteryTab.classList.toggle("active", !showClass);
+
+    }
+
+    classTab.addEventListener("click", () => {
+      showTab("class");
+    });
+
+    masteryTab.addEventListener("click", () => {
+      showTab("mastery");
+    });
 
   }
-
-  classTab.addEventListener("click", () => {
-    showTab("class");
-  });
-
-  masteryTab.addEventListener("click", () => {
-    showTab("mastery");
-  });
 
 
   /* ==============================
