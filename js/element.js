@@ -3,7 +3,38 @@
    ELEMENT CALCULATOR
 ============================== */
 
-const CYCLE_TIME = 95;
+const MAX_ELEMENT_LEVEL = 5000;
+
+
+/* ==============================
+   XP REQUIREMENT
+============================== */
+
+function getTotalRequiredXP(currentLevel, targetLevel) {
+  const count = targetLevel - currentLevel;
+
+  return (
+    count * (3 * currentLevel + 1) +
+    (3 * count * (count - 1)) / 2
+  );
+}
+
+
+/* ==============================
+   CYCLE TIME
+============================== */
+
+function getCycleTime(fastSwing, doubleSaber) {
+  if (fastSwing && doubleSaber) {
+    return 95;
+  }
+
+  if (fastSwing || doubleSaber) {
+    return 140;
+  }
+
+  return 230;
+}
 
 
 /* ==============================
@@ -15,7 +46,9 @@ function calculateElement({
   currentXP,
   targetLevel,
   miniXP,
-  bossXP
+  bossXP,
+  fastSwing,
+  doubleSaber
 }) {
   currentLevel = Number(currentLevel);
   currentXP = Number(currentXP);
@@ -23,12 +56,19 @@ function calculateElement({
   miniXP = Number(miniXP);
   bossXP = Number(bossXP);
 
+  fastSwing = Boolean(fastSwing);
+  doubleSaber = Boolean(doubleSaber);
+
+  // Validate inputs
   if (
-    !Number.isInteger(currentLevel) ||
-    !Number.isInteger(targetLevel) ||
+    !Number.isSafeInteger(currentLevel) ||
+    !Number.isSafeInteger(targetLevel) ||
     currentLevel < 0 ||
     targetLevel < currentLevel ||
-    ![currentXP, miniXP, bossXP].every(Number.isFinite) ||
+    targetLevel > MAX_ELEMENT_LEVEL ||
+    !Number.isSafeInteger(currentXP) ||
+    !Number.isSafeInteger(miniXP) ||
+    !Number.isSafeInteger(bossXP) ||
     currentXP < 0 ||
     miniXP <= 0 ||
     bossXP <= 0
@@ -36,58 +76,99 @@ function calculateElement({
     throw new Error("Invalid input values.");
   }
 
-  let level = currentLevel;
-  let xp = currentXP;
-
-  let miniKills = 0;
-  let bossKills = 0;
-  let totalKills = 0;
-
-  let totalXPRequired = 0;
-
   // Calculate total XP required
-  for (let i = currentLevel; i < targetLevel; i++) {
-    totalXPRequired += i * 3 + 1;
+  const totalXPRequired = Math.max(
+    0,
+    getTotalRequiredXP(currentLevel, targetLevel) - currentXP
+  );
+
+  // XP gained per complete cycle
+  const cycleXP = miniXP * 3 + bossXP;
+
+  if (
+    !Number.isSafeInteger(cycleXP) ||
+    !Number.isSafeInteger(totalXPRequired)
+  ) {
+    throw new Error("XP values are too large.");
   }
 
-  totalXPRequired = Math.max(0, totalXPRequired - currentXP);
+  // Find minimum number of complete cycles
+  let low = 0;
+  let high = Math.ceil(
+    totalXPRequired / Math.min(miniXP, bossXP)
+  ) + 1;
 
-  // Calculate monster kills
-  while (level < targetLevel) {
-    const requiredXP = level * 3 + 1;
+  while (low < high) {
+    const mid = Math.floor((low + high) / 2);
+    const gainedXP = mid * cycleXP;
 
-    if (xp >= requiredXP) {
-      xp -= requiredXP;
-      level++;
-      continue;
+    if (gainedXP >= totalXPRequired) {
+      high = mid;
+    } else {
+      low = mid + 1;
     }
+  }
 
-    // Hunting cycle:
-    // Mini → Mini → Mini → Boss
-    const position = totalKills % 4;
+  const requiredCycles = low;
 
-    if (position === 3) {
-      xp += bossXP;
+  // XP gained before the final cycle
+  const previousCycles = Math.max(0, requiredCycles - 1);
+
+  let remainingNeed =
+    totalXPRequired - previousCycles * cycleXP;
+
+  let miniKills = previousCycles * 3;
+  let bossKills = previousCycles;
+
+  // Calculate kills in the final cycle
+  for (let i = 0; i < 4 && remainingNeed > 0; i++) {
+    if (i === 3) {
+      remainingNeed -= bossXP;
       bossKills++;
     } else {
-      xp += miniXP;
+      remainingNeed -= miniXP;
       miniKills++;
     }
-
-    totalKills++;
   }
 
-  const requiredCycles = Math.ceil(totalKills / 4);
-  const estimatedSeconds = requiredCycles * CYCLE_TIME;
+  const totalKills = miniKills + bossKills;
+
+  // Calculate total XP gained
+  const totalXPGained =
+    miniKills * miniXP + bossKills * bossXP;
+
+  // Calculate final level and remaining XP
+  const totalXPNeeded =
+    getTotalRequiredXP(currentLevel, targetLevel);
+
+  const remainingXP =
+    currentXP + totalXPGained - totalXPNeeded;
+
+  const finalLevel = targetLevel;
+
+  // Calculate estimated time
+  const cycleTime = getCycleTime(fastSwing, doubleSaber);
+  const estimatedSeconds = requiredCycles * cycleTime;
+
+  // Validate calculation results
+  if (
+    !Number.isSafeInteger(totalXPGained) ||
+    !Number.isSafeInteger(remainingXP) ||
+    !Number.isSafeInteger(totalKills) ||
+    !Number.isSafeInteger(estimatedSeconds)
+  ) {
+    throw new Error("Calculation result is too large.");
+  }
 
   return {
     totalXPRequired,
-    finalLevel: level,
-    remainingXP: xp,
+    finalLevel,
+    remainingXP,
     miniKills,
     bossKills,
     totalKills,
     requiredCycles,
+    cycleTime,
     estimatedSeconds
   };
 }
@@ -150,8 +231,11 @@ function displayElementResults(result) {
 ============================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const calculateButton = document.getElementById("calculateElement");
-  const errorElement = document.getElementById("elementError");
+  const calculateButton =
+    document.getElementById("calculateElement");
+
+  const errorElement =
+    document.getElementById("elementError");
 
   if (!calculateButton) return;
 
@@ -160,18 +244,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       const result = calculateElement({
-        currentLevel: document.getElementById("currentElementLevel").value,
-        currentXP: document.getElementById("currentElementXP").value,
-        targetLevel: document.getElementById("targetElementLevel").value,
-        miniXP: document.getElementById("miniMonsterXP").value,
-        bossXP: document.getElementById("bossXP").value
+        currentLevel:
+          document.getElementById("currentElementLevel").value,
+
+        currentXP:
+          document.getElementById("currentElementXP").value,
+
+        targetLevel:
+          document.getElementById("targetElementLevel").value,
+
+        miniXP:
+          document.getElementById("miniMonsterXP").value,
+
+        bossXP:
+          document.getElementById("bossXP").value,
+
+        fastSwing:
+          document.getElementById("fastSwing").checked,
+
+        doubleSaber:
+          document.getElementById("doubleSaber").checked
       });
 
       displayElementResults(result);
 
     } catch (error) {
       errorElement.textContent =
-        "Please check your input values.";
+        "Invalid input. Please check your values and the maximum level of 5,000.";
     }
   });
 });
