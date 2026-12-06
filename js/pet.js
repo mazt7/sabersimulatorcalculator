@@ -11,9 +11,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!calculateButton) return;
 
+
+  /* ==============================
+     XP REQUIREMENT
+  ============================== */
+
   function getTotalXP(level) {
     return 25 * level * (level + 1) * (2 * level + 1) / 6;
   }
+
+
+  /* ==============================
+     FORMAT
+  ============================== */
 
   function formatXP(value) {
     return Math.round(value).toLocaleString("en-US");
@@ -41,6 +51,11 @@ document.addEventListener("DOMContentLoaded", () => {
     getElement(id).textContent = value;
   }
 
+
+  /* ==============================
+     PET STAT CALCULATION
+  ============================== */
+
   function calculateStat(stat, currentLevel, targetLevel) {
     const currentMultiplier = 1 + currentLevel / 100;
     const targetMultiplier = 1 + targetLevel / 100;
@@ -52,6 +67,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     return multiplyByNumber(baseStat, targetMultiplier);
   }
+
+
+  /* ==============================
+     CALCULATION
+  ============================== */
 
   function calculatePet() {
     hideError(error);
@@ -68,13 +88,30 @@ document.addEventListener("DOMContentLoaded", () => {
       getElement("petXPMultiplier").value
     );
 
-    const strength = parseValue(getElement("currentStrength").value);
-    const coin = parseValue(getElement("currentCoin").value);
-    const crown = parseValue(getElement("currentCrown").value);
+    // Pet stats are optional
+    const strengthInput = getElement("currentStrength").value.trim();
+    const coinInput = getElement("currentCoin").value.trim();
+    const crownInput = getElement("currentCrown").value.trim();
 
-    // Fast Swing
+    const strength = strengthInput
+      ? parseValue(strengthInput)
+      : null;
+
+    const coin = coinInput
+      ? parseValue(coinInput)
+      : null;
+
+    const crown = crownInput
+      ? parseValue(crownInput)
+      : null;
+
     const fastSwing = getElement("fastSwing").checked;
     const swingInterval = fastSwing ? 0.3 : 0.6;
+
+
+    /* ==============================
+       VALIDATION
+    ============================== */
 
     if (
       !Number.isSafeInteger(currentLevel) ||
@@ -86,8 +123,8 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (!ownedXP || !strength || !coin || !crown) {
-      showError(error, "Please enter valid XP and all three pet stats.");
+    if (!ownedXP) {
+      showError(error, "Please enter valid XP.");
       return;
     }
 
@@ -98,6 +135,20 @@ document.addEventListener("DOMContentLoaded", () => {
       showError(error, "Please enter a valid XP multiplier.");
       return;
     }
+
+    if (
+      (strengthInput && !strength) ||
+      (coinInput && !coin) ||
+      (crownInput && !crown)
+    ) {
+      showError(error, "Please enter valid pet stats.");
+      return;
+    }
+
+
+    /* ==============================
+       XP CALCULATION
+    ============================== */
 
     const totalRequiredXP =
       getTotalXP(targetLevel) - getTotalXP(currentLevel);
@@ -126,21 +177,30 @@ document.addEventListener("DOMContentLoaded", () => {
       remainingXP / xpMultiplier
     );
 
-    // Time calculation
     const totalTime = totalSwings * swingInterval;
     const remainingTime = remainingSwings * swingInterval;
 
-    const targetStrength = calculateStat(
-      strength, currentLevel, targetLevel
-    );
 
-    const targetCoin = calculateStat(
-      coin, currentLevel, targetLevel
-    );
+    /* ==============================
+       OPTIONAL STAT CALCULATION
+    ============================== */
 
-    const targetCrown = calculateStat(
-      crown, currentLevel, targetLevel
-    );
+    const targetStrength = strength !== null
+      ? calculateStat(strength, currentLevel, targetLevel)
+      : null;
+
+    const targetCoin = coin !== null
+      ? calculateStat(coin, currentLevel, targetLevel)
+      : null;
+
+    const targetCrown = crown !== null
+      ? calculateStat(crown, currentLevel, targetLevel)
+      : null;
+
+
+    /* ==============================
+       DISPLAY RESULTS
+    ============================== */
 
     setResult("totalPetXP", formatXP(totalRequiredXP));
     setResult("ownedPetXP", formatResult(ownedXP));
@@ -152,10 +212,26 @@ document.addEventListener("DOMContentLoaded", () => {
     setResult("totalPetTime", formatTime(totalTime));
     setResult("remainingPetTime", formatTime(remainingTime));
 
-    setResult("targetStrength", formatResult(targetStrength));
-    setResult("targetCoin", formatResult(targetCoin));
-    setResult("targetCrown", formatResult(targetCrown));
+    setResult(
+      "targetStrength",
+      targetStrength !== null ? formatResult(targetStrength) : "-"
+    );
+
+    setResult(
+      "targetCoin",
+      targetCoin !== null ? formatResult(targetCoin) : "-"
+    );
+
+    setResult(
+      "targetCrown",
+      targetCrown !== null ? formatResult(targetCrown) : "-"
+    );
   }
+
+
+  /* ==============================
+     BUTTON EVENT
+  ============================== */
 
   calculateButton.addEventListener("click", calculatePet);
   setupEnterKey(calculatePet);
