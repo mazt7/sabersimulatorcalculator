@@ -1,1 +1,173 @@
-<script src="js/element.js"></script>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Element Calculator - Saber Simulator Calculator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <header>
+      <h1>Saber Simulator Calculator</h1>
+      <p>Element Calculator</p>
+
+      <span class="last-updated" data-file="element.html">
+        Last updated: Loading...
+      </span>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab" data-page="index.html">Coin</button>
+      <button class="tab" data-page="class.html">Class</button>
+      <button class="tab" data-page="database.html">Database</button>
+      <button class="tab" data-page="pet.html">Pet XP</button>
+      <button class="tab active" data-page="element.html">Element</button>
+      <button class="tab" data-page="updatelog.html">Update Log</button>
+    </nav>
+
+    <main>
+      <section class="panel">
+
+        <h2>Element Calculator</h2>
+
+        <p class="pet-description">
+          Calculate the kills and time required to reach your target Element level.
+        </p>
+
+        <div class="input-group">
+          <label for="currentElementLevel">Current Level</label>
+          <input
+            type="number"
+            id="currentElementLevel"
+            min="0"
+            step="1"
+            value="0"
+            placeholder="Enter current level"
+          >
+        </div>
+
+        <div class="input-group">
+          <label for="currentElementXP">Current XP</label>
+          <input
+            type="text"
+            id="currentElementXP"
+            value="0"
+            placeholder="e.g. 8753"
+          >
+        </div>
+
+        <div class="input-group">
+          <label for="targetElementLevel">Target Level</label>
+          <input
+            type="number"
+            id="targetElementLevel"
+            min="0"
+            step="1"
+            value="100"
+            placeholder="Enter target level"
+          >
+        </div>
+
+        <div class="input-group">
+          <label for="miniMonsterXP">Mini Monster XP</label>
+          <input
+            type="text"
+            id="miniMonsterXP"
+            value="7"
+            placeholder="Enter XP per kill"
+          >
+        </div>
+
+        <div class="input-group">
+          <label for="bossXP">Boss XP</label>
+          <input
+            type="text"
+            id="bossXP"
+            value="182"
+            placeholder="Enter XP per kill"
+          >
+        </div>
+
+        <button id="calculateElement" class="calculate-btn">
+          Calculate
+        </button>
+
+        <p id="elementError" class="error-message"></p>
+
+      </section>
+
+      <section class="panel result-panel">
+
+        <h2>Results</h2>
+
+        <div class="result-item">
+          <span>Total XP Required</span>
+          <strong id="totalElementXP">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Remaining XP</span>
+          <strong id="remainingElementXP">-</strong>
+        </div>
+
+        <div class="result-divider"></div>
+
+        <div class="result-item">
+          <span>Required Cycles</span>
+          <strong id="requiredElementCycles">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Mini Monster Kills</span>
+          <strong id="miniMonsterKills">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Boss Kills</span>
+          <strong id="bossKills">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Total Kills</span>
+          <strong id="totalElementKills">-</strong>
+        </div>
+
+        <div class="result-divider"></div>
+
+        <div class="result-item">
+          <span>Target Level</span>
+          <strong id="finalElementLevel">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Estimated Time</span>
+          <strong id="estimatedElementTime">-</strong>
+        </div>
+
+      </section>
+    </main>
+
+    <footer>
+      <p>Saber Simulator Calculator</p>
+      <p class="credit">Created by mazt7, Scripted by ChatGPT.</p>
+      <p class="credit">Unofficial fan-made calculator. Feel free to DM me if you have any suggestions or encounter any issues! Discord: astromistle</p>
+    </footer>
+
+  </div>
+
+  <script src="js/numbers.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/element.js"></script>
+
+</body>
+</html>
