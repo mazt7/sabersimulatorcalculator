@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const classDatabase = document.getElementById("classDatabase");
   const masteryDatabase = document.getElementById("masteryDatabase");
 
+
   /* ==============================
      DATABASE TAB SWITCHING
   ============================== */
@@ -60,100 +61,172 @@ document.addEventListener("DOMContentLoaded", () => {
   const nextButton = document.getElementById("nextPage");
 
   if (
-    !tableBody ||
-    !classCount ||
-    !pageInfo ||
-    !prevButton ||
-    !nextButton
+    tableBody &&
+    classCount &&
+    pageInfo &&
+    prevButton &&
+    nextButton
   ) {
-    return;
+
+    if (typeof classes === "undefined" || !Array.isArray(classes)) {
+
+      classCount.textContent = "Failed to load class database.";
+
+    } else {
+
+      const ITEMS_PER_PAGE = 20;
+
+      let currentPage = 1;
+
+      const totalPages = Math.ceil(
+        classes.length / ITEMS_PER_PAGE
+      );
+
+      function renderPage() {
+
+        const startIndex =
+          (currentPage - 1) * ITEMS_PER_PAGE;
+
+        const endIndex = Math.min(
+          startIndex + ITEMS_PER_PAGE,
+          classes.length
+        );
+
+        const pageClasses = classes.slice(
+          startIndex,
+          endIndex
+        );
+
+        tableBody.innerHTML = "";
+
+        pageClasses.forEach(item => {
+
+          const row = document.createElement("tr");
+
+          const numberCell = document.createElement("td");
+          const nameCell = document.createElement("td");
+          const priceCell = document.createElement("td");
+
+          numberCell.textContent = item.number;
+          nameCell.textContent = item.name;
+          priceCell.textContent = formatResult(item.price);
+
+          row.appendChild(numberCell);
+          row.appendChild(nameCell);
+          row.appendChild(priceCell);
+
+          tableBody.appendChild(row);
+
+        });
+
+        const displayedStart =
+          classes.length === 0 ? 0 : startIndex + 1;
+
+        classCount.textContent =
+          `Showing ${displayedStart}-${endIndex} of ${classes.length} classes`;
+
+        pageInfo.textContent =
+          `${currentPage} / ${totalPages}`;
+
+        prevButton.disabled =
+          currentPage === 1;
+
+        nextButton.disabled =
+          currentPage === totalPages;
+
+      }
+
+      prevButton.addEventListener("click", () => {
+
+        if (currentPage > 1) {
+          currentPage--;
+          renderPage();
+        }
+
+      });
+
+      nextButton.addEventListener("click", () => {
+
+        if (currentPage < totalPages) {
+          currentPage++;
+          renderPage();
+        }
+
+      });
+
+      renderPage();
+
+    }
+
   }
 
-  if (typeof classes === "undefined" || !Array.isArray(classes)) {
-    classCount.textContent = "Failed to load class database.";
-    return;
-  }
 
-  const ITEMS_PER_PAGE = 20;
+  /* ==============================
+     MASTERY DATABASE
+  ============================== */
 
-  let currentPage = 1;
+  const masteryButtons = document.querySelectorAll("[data-mastery]");
 
-  const totalPages = Math.ceil(
-    classes.length / ITEMS_PER_PAGE
-  );
+  const masteryTableBody = document.getElementById("masteryTableBody");
+  const masteryCount = document.getElementById("masteryCount");
 
-  function renderPage() {
+  function renderMastery(type) {
 
-    const startIndex =
-      (currentPage - 1) * ITEMS_PER_PAGE;
+    if (
+      typeof masteryData === "undefined" ||
+      !masteryTableBody ||
+      !masteryCount
+    ) {
+      return;
+    }
 
-    const endIndex = Math.min(
-      startIndex + ITEMS_PER_PAGE,
-      classes.length
-    );
+    const mastery = masteryData[type];
 
-    const pageClasses = classes.slice(
-      startIndex,
-      endIndex
-    );
+    if (!mastery) return;
 
-    tableBody.innerHTML = "";
+    masteryTableBody.innerHTML = "";
 
-    pageClasses.forEach(item => {
+    mastery.levels.forEach(item => {
 
       const row = document.createElement("tr");
 
-      const numberCell = document.createElement("td");
-      const nameCell = document.createElement("td");
-      const priceCell = document.createElement("td");
+      const levelCell = document.createElement("td");
+      const xpCell = document.createElement("td");
 
-      numberCell.textContent = item.number;
-      nameCell.textContent = item.name;
-      priceCell.textContent = formatResult(item.price);
+      levelCell.textContent =
+        `${item.level} → ${item.level + 1}`;
 
-      row.appendChild(numberCell);
-      row.appendChild(nameCell);
-      row.appendChild(priceCell);
+      xpCell.textContent =
+        formatResult(item.requiredXP);
 
-      tableBody.appendChild(row);
+      row.appendChild(levelCell);
+      row.appendChild(xpCell);
+
+      masteryTableBody.appendChild(row);
 
     });
 
-    const displayedStart =
-      classes.length === 0 ? 0 : startIndex + 1;
-
-    classCount.textContent =
-      `Showing ${displayedStart}-${endIndex} of ${classes.length} classes`;
-
-    pageInfo.textContent =
-      `${currentPage} / ${totalPages}`;
-
-    prevButton.disabled =
-      currentPage === 1;
-
-    nextButton.disabled =
-      currentPage === totalPages;
+    masteryCount.textContent =
+      `Showing all ${mastery.levels.length} levels`;
 
   }
 
-  prevButton.addEventListener("click", () => {
+  masteryButtons.forEach(button => {
 
-    if (currentPage > 1) {
-      currentPage--;
-      renderPage();
-    }
+    button.addEventListener("click", () => {
 
-  });
+      masteryButtons.forEach(btn => {
+        btn.classList.remove("active");
+      });
 
-  nextButton.addEventListener("click", () => {
+      button.classList.add("active");
 
-    if (currentPage < totalPages) {
-      currentPage++;
-      renderPage();
-    }
+      renderMastery(button.dataset.mastery);
+
+    });
 
   });
 
-  renderPage();
+  renderMastery("saberSwing");
 
 });
