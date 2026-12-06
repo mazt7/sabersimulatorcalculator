@@ -509,3 +509,36 @@ footer .credit {
   margin: 0;
   flex-shrink: 0;
 }
+
+/* ==============================
+   DATABASE SUB TABS
+============================== */
+
+.database-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.database-tab {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #303442;
+  border-radius: 8px;
+  background: #151923;
+  color: #e8eaf2;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.database-tab.active {
+  background: #252b3a;
+  border-color: #8b7cff;
+  color: #ffffff;
+}
+
+#masteryDatabase[hidden],
+#classDatabase[hidden] {
+  display: none;
+}
