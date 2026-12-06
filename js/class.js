@@ -177,7 +177,10 @@
     const requiredSwings = Math.ceil(swingNumber);
 
     // Time estimation: 0.3 seconds per swing
-    const estimatedSeconds = requiredSwings * SWING_INTERVAL;
+    const fastSwing = document.getElementById("fastSwing").checked;
+const swingInterval = fastSwing ? 0.3 : 0.6;
+
+const estimatedTime = totalSwings * swingInterval;
 
     // Power required to buy immediately
     let powerNeeded = divide(remaining, coinMultiplier);
