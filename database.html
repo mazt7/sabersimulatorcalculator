@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Class Database - Saber Simulator Calculator</title>
+  <title>Database - Saber Simulator Calculator</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,14 +19,14 @@
 
     <header>
       <h1>Saber Simulator Calculator</h1>
-      <p>Class Database</p>
+      <p>Database</p>
 
       <span class="last-updated" data-file="database.html">
         Last updated: Loading...
       </span>
     </header>
 
-   <nav class="tabs">
+    <nav class="tabs">
       <button class="tab" data-page="index.html">Coin</button>
       <button class="tab" data-page="class.html">Class</button>
       <button class="tab active" data-page="database.html">Database</button>
@@ -38,50 +38,105 @@
     <main>
       <section class="panel">
 
-        <h2>Class Database</h2>
+        <!-- DATABASE SUB TABS -->
+        <nav class="database-tabs">
+          <button id="classTab" class="database-tab active">Class</button>
+          <button id="masteryTab" class="database-tab">Mastery</button>
+        </nav>
 
-        <p class="database-description">
-          All Saber Simulator classes and their prices.
-        </p>
+        <!-- CLASS DATABASE -->
+        <section id="classDatabase">
 
-        <div class="database-info">
-          <span id="classCount">Loading classes...</span>
-        </div>
+          <h2>Class Database</h2>
 
-        <div class="database-table-wrapper">
-          <table class="database-table">
-            <thead>
-              <tr>
-                <th>No.</th>
-                <th>Class</th>
-                <th>Price</th>
-              </tr>
-            </thead>
+          <p class="database-description">
+            All Saber Simulator classes and their prices.
+          </p>
 
-            <tbody id="classTableBody"></tbody>
-          </table>
-        </div>
+          <div class="database-info">
+            <span id="classCount">Loading classes...</span>
+          </div>
 
-        <div class="pagination">
-          <button id="prevPage" class="page-btn" aria-label="Previous page">
-            ‹
-          </button>
+          <div class="database-table-wrapper">
+            <table class="database-table">
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>Class</th>
+                  <th>Price</th>
+                </tr>
+              </thead>
 
-          <span id="pageInfo">1 / 5</span>
+              <tbody id="classTableBody"></tbody>
+            </table>
+          </div>
 
-          <button id="nextPage" class="page-btn" aria-label="Next page">
-            ›
-          </button>
-        </div>
+          <div class="pagination">
+            <button id="prevPage" class="page-btn" aria-label="Previous page">
+              ‹
+            </button>
+
+            <span id="pageInfo">1 / 5</span>
+
+            <button id="nextPage" class="page-btn" aria-label="Next page">
+              ›
+            </button>
+          </div>
+
+        </section>
+
+        <!-- MASTERY DATABASE -->
+        <section id="masteryDatabase" hidden>
+
+          <h2>Mastery Database</h2>
+
+          <p class="database-description">
+            Mastery level requirements and XP formulas.
+          </p>
+
+          <div class="database-info">
+            <span>2 Masteries</span>
+          </div>
+
+          <div class="database-table-wrapper">
+            <table class="database-table">
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>Mastery</th>
+                  <th>Coefficient</th>
+                  <th>Formula</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Saber Swing</td>
+                  <td>144</td>
+                  <td>144 × (n + 1)²</td>
+                </tr>
+
+                <tr>
+                  <td>2</td>
+                  <td>Playtime</td>
+                  <td>64</td>
+                  <td>64 × (n + 1)²</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </section>
 
       </section>
     </main>
 
     <footer>
-  <p>Saber Simulator Calculator</p>
-  <p class="credit">Created by mazt7, Scripted by ChatGPT.</p>
-  <p class="credit">Unofficial fanmade calculator. feel free to DM me if you have any suggestions or encounter any issues! Discord: astromistle </p>
-</footer>
+      <p>Saber Simulator Calculator</p>
+      <p class="credit">Created by mazt7, Scripted by ChatGPT.</p>
+      <p class="credit">Unofficial fanmade calculator. Feel free to DM me if you have any suggestions or encounter any issues! Discord: astromistle</p>
+    </footer>
 
   </div>
 
