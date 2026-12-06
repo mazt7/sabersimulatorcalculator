@@ -87,48 +87,34 @@
 
         <!-- MASTERY DATABASE -->
         <section id="masteryDatabase" hidden>
+  <h2>Mastery Database</h2>
+  <p class="database-description">
+    Mastery level requirements and XP data.
+  </p>
 
-          <h2>Mastery Database</h2>
+  <div class="database-tabs">
+    <button class="database-tab active" data-mastery="saberSwing">
+      Saber Swing
+    </button>
+    <button class="database-tab" data-mastery="playtime">
+      Playtime
+    </button>
+  </div>
 
-          <p class="database-description">
-            Mastery level requirements and XP formulas.
-          </p>
+  <div id="masteryCount" class="database-info"></div>
 
-          <div class="database-info">
-            <span>2 Masteries</span>
-          </div>
-
-          <div class="database-table-wrapper">
-            <table class="database-table">
-              <thead>
-                <tr>
-                  <th>No.</th>
-                  <th>Mastery</th>
-                  <th>Coefficient</th>
-                  <th>Formula</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                <tr>
-                  <td>1</td>
-                  <td>Saber Swing</td>
-                  <td>144</td>
-                  <td>144 × (n + 1)²</td>
-                </tr>
-
-                <tr>
-                  <td>2</td>
-                  <td>Playtime</td>
-                  <td>64</td>
-                  <td>64 × (n + 1)²</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-        </section>
-
+  <div class="database-table-wrapper">
+    <table class="database-table">
+      <thead>
+        <tr>
+          <th>Level</th>
+          <th>Required XP</th>
+        </tr>
+      </thead>
+      <tbody id="masteryTableBody"></tbody>
+    </table>
+  </div>
+</section>
       </section>
     </main>
 
