@@ -75,3 +75,13 @@ function calculateElement({
     estimatedSeconds
   };
 }
+
+const test = calculateElement({
+  currentLevel: 0,
+  currentXP: 0,
+  targetLevel: 100,
+  miniXP: 7,
+  bossXP: 182
+});
+
+console.log(test);
