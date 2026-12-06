@@ -9,10 +9,10 @@ const updates = [
    {
     version: "v2.1.2",
     date: "2026-12-06",
-    title: "Element Level Limit",
+    title: "Element Level Limit and Bugfixes",
     features: [],
     improvements: ["Added Level limit to Element Calculator (Max 5,000). to prevent lag."],
-    fixes: []
+    fixes: ["I forgot to add Fast Swing and Double Saber option in Element Calculator and Fast Swing in Pet XP Calculator."]
   },
    {
     version: "v2.1.1",
