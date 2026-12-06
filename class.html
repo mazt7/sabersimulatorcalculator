@@ -42,14 +42,30 @@
         <h2>Class Calculator</h2>
 
         <div class="input-group">
-          <label for="currentClass">Current Class</label>
+          <label for="currentClassSearch">Current Class</label>
+
+          <input
+            type="search"
+            id="currentClassSearch"
+            placeholder="Search current class..."
+            autocomplete="off"
+          >
+
           <select id="currentClass">
             <option value="">Select current class</option>
           </select>
         </div>
 
         <div class="input-group">
-          <label for="targetClass">Target Class</label>
+          <label for="targetClassSearch">Target Class</label>
+
+          <input
+            type="search"
+            id="targetClassSearch"
+            placeholder="Search target class..."
+            autocomplete="off"
+          >
+
           <select id="targetClass">
             <option value="">Select target class</option>
           </select>
@@ -92,6 +108,7 @@
             placeholder="e.g. 2"
           >
         </div>
+
         <div class="input-group">
           <label for="eventSellingBonus">Coins From Selling [EVENT] (%) [You can check this by checking Event Upgrade Shop.]</label>
           <input
@@ -102,12 +119,14 @@
             placeholder="e.g. 250"
           >
         </div>
-<div class="checkbox-group">
-  <label>
-    <input type="checkbox" id="fastSwing">
-    Fast Swing
-  </label>
-</div>
+
+        <div class="checkbox-group">
+          <label>
+            <input type="checkbox" id="fastSwing">
+            Fast Swing
+          </label>
+        </div>
+
         <button id="calculateClass" class="calculate-btn">
           Calculate
         </button>
@@ -152,18 +171,17 @@
             <span>Estimated Time</span>
           </div>
           <strong id="estimatedTime">-</strong>
-          <p>Based on 0.3 seconds per swing</p>
+          <p>Fast Swing: 0.3 seconds per swing | Without Fast Swing: 0.6 seconds per swing</p>
         </div>
 
       </section>
     </main>
-    
-  <footer>
-  <p>Saber Simulator Calculator</p>
-  <p class="credit">Created by mazt7, Scripted by ChatGPT.</p>
-  <p class="credit">Unofficial fanmade calculator. feel free to DM me if you have any suggestions or encounter any issues! Discord: astromistle </p>
-</footer>
 
+    <footer>
+      <p>Saber Simulator Calculator</p>
+      <p class="credit">Created by mazt7, Scripted by ChatGPT.</p>
+      <p class="credit">Unofficial fanmade calculator. feel free to DM me if you have any suggestions or encounter any issues! Discord: astromistle</p>
+    </footer>
 
   </div>
 
