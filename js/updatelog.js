@@ -7,6 +7,14 @@
 
 const updates = [
    {
+    version: "v2.1.3",
+    date: "2026-12-06",
+    title: "Class Quality of Life",
+    features: [],
+    improvements: ["Class is now searchable."],
+    fixes: ["Fixed Checkbox being weird."]
+  },
+   {
     version: "v2.1.2",
     date: "2026-12-06",
     title: "Element Level Limit and Bugfixes",
