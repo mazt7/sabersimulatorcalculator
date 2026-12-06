@@ -1,9 +1,48 @@
 
 /* ==============================
-   CLASS DATABASE
+   DATABASE
 ============================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+
+  /* ==============================
+     ELEMENTS
+  ============================== */
+
+  const classTab = document.getElementById("classTab");
+  const masteryTab = document.getElementById("masteryTab");
+
+  const classDatabase = document.getElementById("classDatabase");
+  const masteryDatabase = document.getElementById("masteryDatabase");
+
+  /* ==============================
+     DATABASE TAB SWITCHING
+  ============================== */
+
+  function showTab(type) {
+
+    const showClass = type === "class";
+
+    classDatabase.hidden = !showClass;
+    masteryDatabase.hidden = showClass;
+
+    classTab.classList.toggle("active", showClass);
+    masteryTab.classList.toggle("active", !showClass);
+
+  }
+
+  classTab.addEventListener("click", () => {
+    showTab("class");
+  });
+
+  masteryTab.addEventListener("click", () => {
+    showTab("mastery");
+  });
+
+
+  /* ==============================
+     CLASS DATABASE
+  ============================== */
 
   const tableBody = document.getElementById("classTableBody");
   const classCount = document.getElementById("classCount");
@@ -109,4 +148,3 @@ document.addEventListener("DOMContentLoaded", () => {
   renderPage();
 
 });
-
