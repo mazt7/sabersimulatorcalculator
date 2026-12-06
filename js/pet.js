@@ -72,6 +72,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const coin = parseValue(getElement("currentCoin").value);
     const crown = parseValue(getElement("currentCrown").value);
 
+    // Fast Swing
+    const fastSwing = getElement("fastSwing").checked;
+    const swingInterval = fastSwing ? 0.3 : 0.6;
+
     if (
       !Number.isSafeInteger(currentLevel) ||
       !Number.isSafeInteger(targetLevel) ||
@@ -122,8 +126,9 @@ document.addEventListener("DOMContentLoaded", () => {
       remainingXP / xpMultiplier
     );
 
-    const totalTime = totalSwings * SWING_INTERVAL;
-    const remainingTime = remainingSwings * SWING_INTERVAL;
+    // Time calculation
+    const totalTime = totalSwings * swingInterval;
+    const remainingTime = remainingSwings * swingInterval;
 
     const targetStrength = calculateStat(
       strength, currentLevel, targetLevel
