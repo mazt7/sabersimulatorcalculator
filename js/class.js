@@ -4,9 +4,15 @@
 ============================== */
 
 (function () {
+
   function getElement(id) {
     return document.getElementById(id);
   }
+
+
+  /* ==============================
+     FORMAT
+  ============================== */
 
   function getNumericValue(value) {
     if (!value || !Number.isFinite(value.amount)) {
@@ -48,8 +54,16 @@
 
   function setResult(id, value) {
     const element = getElement(id);
-    if (element) element.textContent = value;
+
+    if (element) {
+      element.textContent = value;
+    }
   }
+
+
+  /* ==============================
+     CLASS OPTIONS
+  ============================== */
 
   function initializeClassOptions() {
     const currentSelect = getElement("currentClass");
@@ -78,14 +92,83 @@
       currentSelect.appendChild(option1);
       targetSelect.appendChild(option2);
     });
+
+    setupClassSearch("currentClassSearch", currentSelect);
+    setupClassSearch("targetClassSearch", targetSelect);
   }
+
+
+  /* ==============================
+     CLASS SEARCH
+  ============================== */
+
+  function setupClassSearch(searchId, select) {
+    const searchInput = getElement(searchId);
+
+    if (!searchInput || !select) return;
+
+    const originalOptions = Array.from(select.options).map(option => ({
+      value: option.value,
+      text: option.textContent
+    }));
+
+    function updateOptions() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedValue = select.value;
+
+      select.innerHTML = "";
+
+      originalOptions.forEach(option => {
+        if (
+          option.value === "" ||
+          option.text.toLowerCase().includes(query)
+        ) {
+          const newOption = document.createElement("option");
+
+          newOption.value = option.value;
+          newOption.textContent = option.text;
+
+          select.appendChild(newOption);
+        }
+      });
+
+      if (
+        selectedValue &&
+        Array.from(select.options).some(
+          option => option.value === selectedValue
+        )
+      ) {
+        select.value = selectedValue;
+      } else {
+        select.value = "";
+      }
+    }
+
+    searchInput.addEventListener("input", updateOptions);
+
+    select.addEventListener("change", () => {
+      const selectedOption = select.options[select.selectedIndex];
+
+      if (selectedOption && selectedOption.value !== "") {
+        searchInput.value = selectedOption.textContent;
+      }
+    });
+  }
+
+
+  /* ==============================
+     CALCULATION
+  ============================== */
 
   function calculateClass() {
     const error = getElement("classError");
     hideError(error);
 
-    const currentIndex = Number(getElement("currentClass").value);
-    const targetIndex = Number(getElement("targetClass").value);
+    const currentSelect = getElement("currentClass");
+    const targetSelect = getElement("targetClass");
+
+    const currentIndex = Number(currentSelect.value);
+    const targetIndex = Number(targetSelect.value);
 
     const currentCoins = parseValue(
       getElement("currentCoins").value,
@@ -109,8 +192,8 @@
     );
 
     if (
-      getElement("currentClass").value === "" ||
-      getElement("targetClass").value === ""
+      currentSelect.value === "" ||
+      targetSelect.value === ""
     ) {
       showError(error, "Please select your current and target classes.");
       return;
@@ -136,7 +219,11 @@
       return;
     }
 
-    // Sum all class prices between current and target
+
+    /* ==============================
+       TOTAL CLASS PRICE
+    ============================== */
+
     let totalRequired = {
       amount: 0,
       tier: 0
@@ -150,19 +237,31 @@
       totalRequired = add(totalRequired, classes[i].price);
     }
 
-    // Coins still needed after owned coins
+
+    /* ==============================
+       REMAINING COINS
+    ============================== */
+
     let remaining = subtract(totalRequired, currentCoins);
 
     if (compare(remaining, { amount: 0, tier: 0 }) < 0) {
       remaining = { amount: 0, tier: 0 };
     }
 
-    // Normal and event selling bonuses are multiplied
+
+    /* ==============================
+       SELLING BONUS
+    ============================== */
+
     const totalSellingMultiplier =
       (1 + sellingBonus / 100) *
       (1 + eventSellingBonus / 100);
 
-    // Coins earned per swing
+
+    /* ==============================
+       COINS PER SWING
+    ============================== */
+
     let coinsPerSwing = multiply(power, coinMultiplier);
 
     coinsPerSwing = multiplyByNumber(
@@ -170,19 +269,37 @@
       totalSellingMultiplier
     );
 
-    // Required swings
+
+    /* ==============================
+       REQUIRED SWINGS
+    ============================== */
+
     const swingValue = divide(remaining, coinsPerSwing);
     const swingNumber = getNumericValue(swingValue);
 
     const requiredSwings = Math.ceil(swingNumber);
 
-    // Time estimation: 0.3 seconds per swing
-    const fastSwing = document.getElementById("fastSwing").checked;
-const swingInterval = fastSwing ? 0.3 : 0.6;
+    if (!Number.isFinite(requiredSwings)) {
+      showError(error, "Values are too large to calculate.");
+      return;
+    }
 
-const estimatedTime = totalSwings * swingInterval;
 
-    // Power required to buy immediately
+    /* ==============================
+       ESTIMATED TIME
+    ============================== */
+
+    const fastSwing = getElement("fastSwing").checked;
+
+    const swingInterval = fastSwing ? 0.3 : 0.6;
+
+    const estimatedSeconds = requiredSwings * swingInterval;
+
+
+    /* ==============================
+       POWER NEEDED
+    ============================== */
+
     let powerNeeded = divide(remaining, coinMultiplier);
 
     powerNeeded = multiplyByNumber(
@@ -190,7 +307,11 @@ const estimatedTime = totalSwings * swingInterval;
       1 / totalSellingMultiplier
     );
 
-    // Display results
+
+    /* ==============================
+       DISPLAY RESULTS
+    ============================== */
+
     setResult(
       "totalCoinsRequired",
       formatResult(totalRequired)
@@ -217,7 +338,13 @@ const estimatedTime = totalSwings * swingInterval;
     );
   }
 
+
+  /* ==============================
+     INITIALIZATION
+  ============================== */
+
   document.addEventListener("DOMContentLoaded", function () {
+
     initializeClassOptions();
 
     const button = getElement("calculateClass");
@@ -227,5 +354,7 @@ const estimatedTime = totalSwings * swingInterval;
     }
 
     setupEnterKey(calculateClass);
+
   });
+
 })();
