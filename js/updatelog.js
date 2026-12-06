@@ -6,6 +6,22 @@
 // Add new updates at the TOP of this list.
 
 const updates = [
+   {
+    version: "v2.1.2",
+    date: "2026-12-06",
+    title: "Element Level Limit",
+    features: [],
+    improvements: ["Added Level limit to Element Calculator (Max 5,000). to prevent lag."],
+    fixes: []
+  },
+   {
+    version: "v2.1.1",
+    date: "2026-12-06",
+    title: "Element Calculator",
+    features: ["Added Element Calculator."],
+    improvements: ["Added Future Class Prices (to 220)."],
+    fixes: []
+  },
   {
     version: "v2.0.1",
     date: "2026-12-05",
