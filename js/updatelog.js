@@ -7,6 +7,14 @@
 
 const updates = [
    {
+    version: "v2.1.4",
+    date: "2026-12-06",
+    title: "Emergency Bugfix",
+    features: [],
+    improvements: [],
+    fixes: ["Fixed Class Calculator not working."]
+  },
+   {
     version: "v2.1.3",
     date: "2026-12-06",
     title: "Class Quality of Life",
