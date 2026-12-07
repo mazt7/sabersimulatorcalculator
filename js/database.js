@@ -197,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
         `${item.level} → ${item.level + 1}`;
 
       xpCell.textContent =
-        formatResult(item.requiredXP);
+  Number(item.requiredXP).toLocaleString("en-US");
 
       row.appendChild(levelCell);
       row.appendChild(xpCell);
