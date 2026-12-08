@@ -15,33 +15,77 @@
 </head>
 
 <body>
+
   <div class="container">
 
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+
+      <div class="nav-brand" data-page="index.html">
+        Saber Simulator Calculator
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">HOME</span>
+        <div class="nav-links">
+          <button class="nav-item" data-page="dashboard.html">
+            Dashboard
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">CALCULATORS</span>
+        <div class="nav-links">
+          <button class="nav-item" data-page="index.html">Coin</button>
+          <button class="nav-item" data-page="class.html">Class</button>
+          <button class="nav-item" data-page="xp.html">XP</button>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">DATABASE</span>
+        <div class="nav-links">
+          <button class="nav-item active" data-page="database.html">
+            Database
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">OTHERS</span>
+        <div class="nav-links">
+          <button class="nav-item" data-page="updatelog.html">
+            Update Log
+          </button>
+        </div>
+      </div>
+
+    </nav>
+
+    <!-- HEADER -->
     <header>
-      <h1>Saber Simulator Calculator</h1>
-      <p>Database</p>
+      <h1>Database</h1>
+      <p>Class and Mastery Database</p>
 
       <span class="last-updated" data-file="database.html">
         Last updated: Loading...
       </span>
     </header>
 
-    <nav class="tabs">
-      <button class="tab" data-page="index.html">Coin</button>
-      <button class="tab" data-page="class.html">Class</button>
-      <button class="tab active" data-page="database.html">Database</button>
-      <button class="tab" data-page="pet.html">Pet XP</button>
-      <button class="tab" data-page="element.html">Element</button>
-      <button class="tab" data-page="updatelog.html">Update Log</button>
-    </nav>
-
+    <!-- MAIN -->
     <main>
       <section class="panel">
 
         <!-- DATABASE SUB TABS -->
         <nav class="database-tabs">
-          <button id="classTab" class="database-tab active">Class</button>
-          <button id="masteryTab" class="database-tab">Mastery</button>
+          <button id="classTab" class="database-tab active">
+            Class
+          </button>
+
+          <button id="masteryTab" class="database-tab">
+            Mastery
+          </button>
         </nav>
 
         <!-- CLASS DATABASE -->
@@ -87,41 +131,50 @@
 
         <!-- MASTERY DATABASE -->
         <section id="masteryDatabase" hidden>
-  <h2>Mastery Database [WIP]</h2>
-  <p class="database-description">
-    Mastery level requirements and XP data.
-  </p>
 
-  <div class="database-tabs">
-    <button class="database-tab active" data-mastery="saberSwing">
-      Saber Swing
-    </button>
-    <button class="database-tab" data-mastery="playtime">
-      Playtime
-    </button>
-  </div>
+          <h2>Mastery Database [WIP]</h2>
 
-  <div id="masteryCount" class="database-info"></div>
+          <p class="database-description">
+            Mastery level requirements and XP data.
+          </p>
 
-  <div class="database-table-wrapper">
-    <table class="database-table">
-      <thead>
-        <tr>
-          <th>Level</th>
-          <th>Required XP</th>
-        </tr>
-      </thead>
-      <tbody id="masteryTableBody"></tbody>
-    </table>
-  </div>
-</section>
+          <div class="database-tabs">
+            <button class="database-tab active" data-mastery="saberSwing">
+              Saber Swing
+            </button>
+
+            <button class="database-tab" data-mastery="playtime">
+              Playtime
+            </button>
+          </div>
+
+          <div id="masteryCount" class="database-info"></div>
+
+          <div class="database-table-wrapper">
+            <table class="database-table">
+              <thead>
+                <tr>
+                  <th>Level</th>
+                  <th>Required XP</th>
+                </tr>
+              </thead>
+
+              <tbody id="masteryTableBody"></tbody>
+            </table>
+          </div>
+
+        </section>
+
       </section>
     </main>
 
+    <!-- FOOTER -->
     <footer>
       <p>Saber Simulator Calculator</p>
       <p class="credit">Created by mazt7, Scripted by ChatGPT.</p>
-      <p class="credit">Unofficial fanmade calculator. Feel free to DM me if you have any suggestions or encounter any issues! Discord: astromistle</p>
+      <p class="credit">
+        Unofficial fanmade calculator. Feel free to DM me if you have any suggestions or encounter any issues! Discord: astromistle
+      </p>
     </footer>
 
   </div>
