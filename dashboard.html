@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dashboard - Saber Simulator Calculator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+
+      <div class="nav-brand" data-page="index.html">
+        Saber Simulator Calculator
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">HOME</span>
+        <div class="nav-links">
+          <button class="nav-item active" data-page="dashboard.html">
+            Dashboard
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">CALCULATORS</span>
+        <div class="nav-links">
+          <button class="nav-item" data-page="index.html">Coin</button>
+          <button class="nav-item" data-page="class.html">Class</button>
+          <button class="nav-item" data-page="xp.html">XP</button>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">DATABASE</span>
+        <div class="nav-links">
+          <button class="nav-item" data-page="database.html">
+            Database
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">OTHERS</span>
+        <div class="nav-links">
+          <button class="nav-item" data-page="updatelog.html">
+            Update Log
+          </button>
+        </div>
+      </div>
+
+    </nav>
+
+    <!-- HEADER -->
+    <header>
+      <h1>Dashboard</h1>
+      <p>Your Saber Simulator Calculator toolkit.</p>
+    </header>
+
+    <main>
+
+      <!-- WELCOME -->
+      <section class="panel dashboard-welcome">
+        <span class="dashboard-eyebrow">WELCOME</span>
+        <h2>Saber Simulator Calculator</h2>
+        <p>
+          A collection of useful calculators and databases
+          to help you progress in Saber Simulator.
+        </p>
+      </section>
+
+      <!-- CALCULATORS -->
+      <section class="dashboard-section">
+
+        <h2>Calculators</h2>
+        <p class="database-description">
+          Choose a calculator to get started.
+        </p>
+
+        <div class="dashboard-grid">
+
+          <button class="dashboard-card" data-page="index.html">
+            <span class="dashboard-card-icon">💰</span>
+            <strong>Coin Calculator</strong>
+            <span>Calculate coins earned from selling Strength.</span>
+            <span class="dashboard-card-link">Open Calculator →</span>
+          </button>
+
+          <button class="dashboard-card" data-page="class.html">
+            <span class="dashboard-card-icon">⚔️</span>
+            <strong>Class Calculator</strong>
+            <span>Calculate coins, swings, and time needed for your next class.</span>
+            <span class="dashboard-card-link">Open Calculator →</span>
+          </button>
+
+          <button class="dashboard-card" data-page="xp.html">
+            <span class="dashboard-card-icon">✨</span>
+            <strong>XP Calculator</strong>
+            <span>Calculate XP requirements and progression.</span>
+            <span class="dashboard-card-link">Open Calculator →</span>
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- DATABASE -->
+      <section class="dashboard-section">
+
+        <h2>Database</h2>
+        <p class="database-description">
+          Browse available game data.
+        </p>
+
+        <button class="dashboard-card dashboard-wide-card" data-page="database.html">
+          <span class="dashboard-card-icon">📚</span>
+          <strong>Class & Mastery Database</strong>
+          <span>Browse class prices and mastery XP requirements.</span>
+          <span class="dashboard-card-link">Open Database →</span>
+        </button>
+
+      </section>
+
+      <!-- UPDATES -->
+      <section class="dashboard-section">
+
+        <h2>Updates</h2>
+        <p class="database-description">
+          Stay informed about the latest changes.
+        </p>
+
+        <button class="dashboard-card dashboard-wide-card" data-page="updatelog.html">
+          <span class="dashboard-card-icon">📝</span>
+          <strong>Update Log</strong>
+          <span>Check the latest features, improvements, and bug fixes.</span>
+          <span class="dashboard-card-link">View Updates →</span>
+        </button>
+
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>Saber Simulator Calculator</p>
+      <p class="credit">Created by mazt7, Scripted by ChatGPT.</p>
+      <p class="credit">
+        Unofficial fanmade calculator. Feel free to DM me if you have any suggestions or encounter any issues! Discord: astromistle
+      </p>
+    </footer>
+
+  </div>
+
+  <script src="js/common.js"></script>
+
+</body>
+</html>
