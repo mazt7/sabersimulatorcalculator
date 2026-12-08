@@ -18,26 +18,71 @@
 
   <div class="container">
 
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+
+      <div class="nav-brand" data-page="index.html">
+        Saber Simulator Calculator
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">HOME</span>
+        <div class="nav-links">
+          <button class="nav-item" data-page="dashboard.html">
+            Dashboard
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">CALCULATORS</span>
+        <div class="nav-links">
+          <button class="nav-item active" data-page="index.html">
+            Coin
+          </button>
+          <button class="nav-item" data-page="class.html">
+            Class
+          </button>
+          <button class="nav-item" data-page="xp.html">
+            XP
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">DATABASE</span>
+        <div class="nav-links">
+          <button class="nav-item" data-page="database.html">
+            Database
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">OTHERS</span>
+        <div class="nav-links">
+          <button class="nav-item" data-page="updatelog.html">
+            Update Log
+          </button>
+        </div>
+      </div>
+
+    </nav>
+
+    <!-- HEADER -->
     <header>
-      <h1>Saber Simulator Calculator</h1>
-      <p>Coin Calculator</p>
+      <h1>Coin Calculator</h1>
+      <p>Calculate coins earned from selling your Strength.</p>
 
       <span class="last-updated" data-file="index.html">
         Last updated: Loading...
       </span>
     </header>
 
-    <nav class="tabs">
-      <button class="tab active" data-page="index.html">Coin</button>
-      <button class="tab" data-page="class.html">Class</button>
-      <button class="tab" data-page="database.html">Database</button>
-      <button class="tab" data-page="pet.html">Pet XP</button>
-      <button class="tab" data-page="element.html">Element</button>
-      <button class="tab" data-page="updatelog.html">Update Log</button>
-    </nav>
-
+    <!-- MAIN -->
     <main>
       <section class="panel">
+
         <h2>Coin Calculator</h2>
 
         <div class="input-group">
@@ -59,7 +104,9 @@
         </div>
 
         <div class="input-group">
-          <label for="bonus">Coins From Selling (%) [You can check this by checking Playtime Mastery.]</label>
+          <label for="bonus">
+            Coins From Selling (%) [You can check this in the Playtime Mastery.]
+          </label>
           <input
             type="number"
             id="bonus"
@@ -70,7 +117,9 @@
         </div>
 
         <div class="input-group">
-          <label for="eventBonus">Coins From Selling [EVENT] (%) [You can check this by checking Event Upgrade Shop.]</label>
+          <label for="eventBonus">
+            Coins From Selling [EVENT] (%) [You can check this in the Event Upgrade Shop.]
+          </label>
           <input
             type="number"
             id="eventBonus"
@@ -100,11 +149,14 @@
       </section>
     </main>
 
-   <footer>
-  <p>Saber Simulator Calculator</p>
-  <p class="credit">Created by mazt7, Scripted by ChatGPT.</p>
-  <p class="credit">Unofficial fanmade calculator. feel free to DM me if you have any suggestions or encounter any issues! Discord: astromistle </p>
-</footer>
+    <!-- FOOTER -->
+    <footer>
+      <p>Saber Simulator Calculator</p>
+      <p class="credit">Created by mazt7, Scripted by ChatGPT.</p>
+      <p class="credit">
+        Unofficial fanmade calculator. Feel free to DM me if you have any suggestions or encounter any issues! Discord: astromistle
+      </p>
+    </footer>
 
   </div>
 
