@@ -7,6 +7,21 @@
 
 const updates = [
    {
+    version: "v3.0.0",
+    date: "2026-12-09",
+    title: "Major Website Redesign & Mastery Calculator",
+    features: ["Redesigned the entire website with a new Soft Purple theme.",
+               "Added a new Dashboard as the main page."
+               "Reorganized the navigation into separate categories."
+               "Combined Pet XP and Element calculators into a single XP Calculator page."
+               "Added Saber Swing and Playtime Mastery calculators. You can check this in the XP Calculator page."
+              ],
+    improvements: ["Improved the overall UI and layout.",
+                  "Updated calculator and database page designs.",
+                  "Improved navigation between pages."],
+    fixes: ["Applied various minor fixes and adjustments."]
+  },
+   {
     version: "v2.1.4",
     date: "2026-12-06",
     title: "Emergency Bugfix",
