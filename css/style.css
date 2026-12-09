@@ -575,3 +575,49 @@ footer .credit {
 #classDatabase[hidden] {
   display: none;
 }
+
+/* ==============================
+   XP CALCULATOR TABS
+============================== */
+
+.xp-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #252a38;
+  overflow-x: auto;
+}
+
+.xp-tab {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border: 1px solid #30364a;
+  border-radius: 9px;
+  background: #11141d;
+  color: #9299ad;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.xp-tab:hover {
+  background: #1b2030;
+  color: #ffffff;
+  border-color: #555d7a;
+}
+
+.xp-tab.active {
+  background: #252b4b;
+  border-color: #6366f1;
+  color: #a5b4fc;
+}
+
+.xp-content {
+  display: none;
+}
+
+.xp-content.active {
+  display: block;
+}
