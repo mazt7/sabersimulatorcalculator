@@ -160,7 +160,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const xpMultiplier =
         (doubleMastery ? 2 : 1) *
         (doubleSaber ? 2 : 1);
-
+const fastSwing = getElement("swingFastSwing").checked;
+const swingInterval = fastSwing ? 0.3 : 0.6;   
       const result = calculateMastery({
         currentLevel: getElement("swingCurrentLevel").value,
         currentXP: getElement("swingCurrentXP").value,
