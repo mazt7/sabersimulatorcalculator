@@ -28,9 +28,7 @@
       <div class="nav-section">
         <span class="nav-label">HOME</span>
         <div class="nav-links">
-          <button class="nav-item active" data-page="dashboard.html">
-            Dashboard
-          </button>
+          <button class="nav-item active" data-page="dashboard.html">Dashboard</button>
         </div>
       </div>
 
@@ -46,69 +44,102 @@
       <div class="nav-section">
         <span class="nav-label">DATABASE</span>
         <div class="nav-links">
-          <button class="nav-item" data-page="database.html">
-            Database
-          </button>
+          <button class="nav-item" data-page="database.html">Database</button>
         </div>
       </div>
 
       <div class="nav-section">
         <span class="nav-label">OTHERS</span>
         <div class="nav-links">
-          <button class="nav-item" data-page="updatelog.html">
-            Update Log
-          </button>
+          <button class="nav-item" data-page="updatelog.html">Update Log</button>
         </div>
       </div>
 
     </nav>
 
-    <!-- HEADER -->
-    <header>
-      <h1>Dashboard</h1>
-      <p>Your Saber Simulator Calculator toolkit.</p>
-    </header>
+    <main class="dashboard">
 
-    <main>
+      <!-- HERO -->
+      <section class="dashboard-hero">
 
-      <!-- WELCOME -->
-      <section class="panel dashboard-welcome">
-        <span class="dashboard-eyebrow">WELCOME</span>
-        <h2>Saber Simulator Calculator</h2>
-        <p>
-          A collection of useful calculators and databases
-          to help you progress in Saber Simulator.
-        </p>
+        <div class="dashboard-hero-content">
+          <span class="dashboard-eyebrow">SABER SIMULATOR TOOLKIT</span>
+
+          <h1>Welcome Back!</h1>
+
+          <p>
+            Everything you need to calculate, track,
+            and plan your Saber Simulator progression.
+          </p>
+
+          <button class="dashboard-primary-btn" data-page="index.html">
+            Get Started <span>→</span>
+          </button>
+        </div>
+
+        <div class="dashboard-hero-decoration">
+          <span>✦</span>
+          <span>✧</span>
+          <span>✦</span>
+        </div>
+
       </section>
 
       <!-- CALCULATORS -->
       <section class="dashboard-section">
 
-        <h2>Calculators</h2>
-        <p class="database-description">
-          Choose a calculator to get started.
-        </p>
+        <div class="dashboard-section-heading">
+          <div>
+            <span class="dashboard-section-label">TOOLS</span>
+            <h2>Calculators</h2>
+            <p>Choose a tool to start calculating.</p>
+          </div>
+        </div>
 
         <div class="dashboard-grid">
 
           <button class="dashboard-card" data-page="index.html">
-            <span class="dashboard-card-icon">💰</span>
+            <div class="dashboard-card-top">
+              <span class="dashboard-card-icon">💰</span>
+              <span class="dashboard-card-arrow">↗</span>
+            </div>
+
             <strong>Coin Calculator</strong>
-            <span>Calculate coins earned from selling Strength.</span>
+
+            <span class="dashboard-card-description">
+              Calculate coins earned from selling Strength.
+            </span>
+
             <span class="dashboard-card-link">Open Calculator →</span>
           </button>
 
           <button class="dashboard-card" data-page="class.html">
-            <span class="dashboard-card-icon">⚔️</span>
+            <div class="dashboard-card-top">
+              <span class="dashboard-card-icon">⚔️</span>
+              <span class="dashboard-card-arrow">↗</span>
+            </div>
+
             <strong>Class Calculator</strong>
-            <span>Calculate coins, swings, and time needed for your next class.</span>
+
+            <span class="dashboard-card-description">
+              Calculate coins, swings, and time needed for your next class.
+            </span>
+
             <span class="dashboard-card-link">Open Calculator →</span>
           </button>
 
           <button class="dashboard-card" data-page="xp.html">
-            <span class="dashboard-card-icon">✨</span>
+            <div class="dashboard-card-top">
+              <span class="dashboard-card-icon">✨</span>
+              <span class="dashboard-card-arrow">↗</span>
+            </div>
+
             <strong>XP Calculator</strong>
-            <span>Calculate XP requirements and progression.</span>
+
+            <span class="dashboard-card-description">
+              Calculate XP requirements and progression.
+            </span>
+
             <span class="dashboard-card-link">Open Calculator →</span>
           </button>
 
@@ -116,37 +147,42 @@
 
       </section>
 
-      <!-- DATABASE -->
+      <!-- OTHER TOOLS -->
       <section class="dashboard-section">
 
-        <h2>Database</h2>
-        <p class="database-description">
-          Browse available game data.
-        </p>
+        <div class="dashboard-section-heading">
+          <div>
+            <span class="dashboard-section-label">EXPLORE</span>
+            <h2>More Tools</h2>
+            <p>Explore game data and project updates.</p>
+          </div>
+        </div>
 
-        <button class="dashboard-card dashboard-wide-card" data-page="database.html">
-          <span class="dashboard-card-icon">📚</span>
-          <strong>Class & Mastery Database</strong>
-          <span>Browse class prices and mastery XP requirements.</span>
-          <span class="dashboard-card-link">Open Database →</span>
-        </button>
+        <div class="dashboard-extra-grid">
 
-      </section>
+          <button class="dashboard-extra-card" data-page="database.html">
+            <span class="dashboard-extra-icon">📚</span>
 
-      <!-- UPDATES -->
-      <section class="dashboard-section">
+            <div>
+              <strong>Database</strong>
+              <span>Browse class and mastery data.</span>
+            </div>
 
-        <h2>Updates</h2>
-        <p class="database-description">
-          Stay informed about the latest changes.
-        </p>
+            <span class="dashboard-card-arrow">↗</span>
+          </button>
 
-        <button class="dashboard-card dashboard-wide-card" data-page="updatelog.html">
-          <span class="dashboard-card-icon">📝</span>
-          <strong>Update Log</strong>
-          <span>Check the latest features, improvements, and bug fixes.</span>
-          <span class="dashboard-card-link">View Updates →</span>
-        </button>
+          <button class="dashboard-extra-card" data-page="updatelog.html">
+            <span class="dashboard-extra-icon">📝</span>
+
+            <div>
+              <strong>Update Log</strong>
+              <span>See the latest changes and improvements.</span>
+            </div>
+
+            <span class="dashboard-card-arrow">↗</span>
+          </button>
+
+        </div>
 
       </section>
 
@@ -155,7 +191,11 @@
     <!-- FOOTER -->
     <footer>
       <p>Saber Simulator Calculator</p>
-      <p class="credit">Created by mazt7, Scripted by ChatGPT.</p>
+
+      <p class="credit">
+        Created by mazt7, Scripted by ChatGPT.
+      </p>
+
       <p class="credit">
         Unofficial fanmade calculator. Feel free to DM me if you have any suggestions or encounter any issues! Discord: astromistle
       </p>
