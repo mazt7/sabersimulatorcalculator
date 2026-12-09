@@ -14,6 +14,7 @@ const updates = [
                "Added a new Dashboard as the main page."
                "Reorganized the navigation into separate categories."
                "Combined Pet XP and Element calculators into a single XP Calculator page."
+               "Added Mastery XP Data to Database page."
                "Added Saber Swing and Playtime Mastery calculators. You can check this in the XP Calculator page."
               ],
     improvements: ["Improved the overall UI and layout.",
