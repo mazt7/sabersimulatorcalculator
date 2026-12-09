@@ -174,6 +174,10 @@ const swingInterval = fastSwing ? 0.3 : 0.6;
       setResult("swingRemainingXP", formatNumber(result.remainingXP));
       setResult("swingXPPerAction", `${xpMultiplier} XP`);
       setResult("swingRequiredActions", formatNumber(result.requiredActions));
+       setResult(
+  "swingEstimatedTime",
+  formatTime(result.requiredActions * swingInterval)
+);
       setResult("swingFinalLevel", getElement("swingTargetLevel").value);
 
     } catch (error) {
