@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>XP Calculator - Saber Simulator Calculator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div class="container">
+
+  <header>
+    <h1>Saber Simulator Calculator</h1>
+    <p>XP Calculator</p>
+    <span class="last-updated" data-file="xp.html">
+      Last updated: Loading...
+    </span>
+  </header>
+
+  <nav class="main-nav">
+    <div class="nav-brand" data-page="index.html">
+      Saber Simulator Calculator
+    </div>
+
+    <div class="nav-section">
+      <span class="nav-label">HOME</span>
+      <div class="nav-links">
+        <button class="nav-item" data-page="dashboard.html">Dashboard</button>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <span class="nav-label">CALCULATORS</span>
+      <div class="nav-links">
+        <button class="nav-item" data-page="index.html">Coin</button>
+        <button class="nav-item" data-page="class.html">Class</button>
+        <button class="nav-item active" data-page="xp.html">XP</button>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <span class="nav-label">DATABASE</span>
+      <div class="nav-links">
+        <button class="nav-item" data-page="database.html">Database</button>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <span class="nav-label">OTHERS</span>
+      <div class="nav-links">
+        <button class="nav-item" data-page="updatelog.html">Update Log</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <div class="xp-tabs">
+      <button class="xp-tab active" data-xp-tab="saberSwing">Saber Swing</button>
+      <button class="xp-tab" data-xp-tab="playtime">Playtime</button>
+      <button class="xp-tab" data-xp-tab="pet">Pet</button>
+      <button class="xp-tab" data-xp-tab="element">Element</button>
+    </div>
+
+    <!-- SABER SWING -->
+
+    <div class="xp-content active" id="saberSwingContent">
+
+      <section class="panel">
+        <h2>Saber Swing Mastery</h2>
+        <p class="pet-description">
+          Calculate the swings required to reach your target Mastery level.
+        </p>
+
+        <div class="input-group">
+          <label for="swingCurrentLevel">Current Level</label>
+          <input type="number" id="swingCurrentLevel" min="0" max="100" step="1" value="0">
+        </div>
+
+        <div class="input-group">
+          <label for="swingCurrentXP">Current XP</label>
+          <input type="number" id="swingCurrentXP" min="0" step="1" value="0">
+        </div>
+
+        <div class="input-group">
+          <label for="swingTargetLevel">Target Level</label>
+          <input type="number" id="swingTargetLevel" min="0" max="100" step="1" value="100">
+        </div>
+
+        <div class="checkbox-group">
+          <label>
+            <input type="checkbox" id="swingDoubleMastery">
+            x2 Mastery Point
+          </label>
+        </div>
+
+        <div class="checkbox-group">
+          <label>
+            <input type="checkbox" id="swingDoubleSaber">
+            Double Saber
+          </label>
+        </div>
+
+        <button id="calculateSwing" class="calculate-btn">Calculate</button>
+        <p id="swingError" class="error-message"></p>
+      </section>
+
+      <section class="panel result-panel">
+        <h2>Results</h2>
+
+        <div class="result-item">
+          <span>Total XP Required</span>
+          <strong id="swingTotalXP">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Remaining XP</span>
+          <strong id="swingRemainingXP">-</strong>
+        </div>
+
+        <div class="result-divider"></div>
+
+        <div class="result-item">
+          <span>XP Per Swing</span>
+          <strong id="swingXPPerAction">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Required Swings</span>
+          <strong id="swingRequiredActions">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Target Level</span>
+          <strong id="swingFinalLevel">-</strong>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- PLAYTIME -->
+
+    <div class="xp-content" id="playtimeContent" hidden>
+
+      <section class="panel">
+        <h2>Playtime Mastery</h2>
+        <p class="pet-description">
+          Calculate the playtime required to reach your target Mastery level.
+        </p>
+
+        <div class="input-group">
+          <label for="playCurrentLevel">Current Level</label>
+          <input type="number" id="playCurrentLevel" min="0" max="100" step="1" value="0">
+        </div>
+
+        <div class="input-group">
+          <label for="playCurrentXP">Current XP</label>
+          <input type="number" id="playCurrentXP" min="0" step="1" value="0">
+        </div>
+
+        <div class="input-group">
+          <label for="playTargetLevel">Target Level</label>
+          <input type="number" id="playTargetLevel" min="0" max="100" step="1" value="100">
+        </div>
+
+        <div class="checkbox-group">
+          <label>
+            <input type="checkbox" id="playDoubleMastery">
+            x2 Mastery Point
+          </label>
+        </div>
+
+        <button id="calculatePlaytime" class="calculate-btn">Calculate</button>
+        <p id="playError" class="error-message"></p>
+      </section>
+
+      <section class="panel result-panel">
+        <h2>Results</h2>
+
+        <div class="result-item">
+          <span>Total XP Required</span>
+          <strong id="playTotalXP">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Remaining XP</span>
+          <strong id="playRemainingXP">-</strong>
+        </div>
+
+        <div class="result-divider"></div>
+
+        <div class="result-item">
+          <span>XP Per Second</span>
+          <strong id="playXPPerSecond">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Required Playtime</span>
+          <strong id="playRequiredTime">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Target Level</span>
+          <strong id="playFinalLevel">-</strong>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- PET -->
+
+    <div class="xp-content" id="petContent" hidden>
+
+      <section class="panel">
+        <h2>Pet XP Calculator</h2>
+        <p class="pet-description">
+          Calculate the XP required to level up your pet.
+        </p>
+
+        <div class="input-group">
+          <label for="currentPetLevel">Current Pet Level</label>
+          <input type="number" id="currentPetLevel" min="0" step="1" value="0">
+        </div>
+
+        <div class="input-group">
+          <label for="currentPetXP">Owned XP</label>
+          <input type="text" id="currentPetXP" value="0" placeholder="e.g. 8753">
+        </div>
+
+        <div class="input-group">
+          <label for="petXPMultiplier">Pet XP Multiplier</label>
+          <input type="text" id="petXPMultiplier" value="1" placeholder="e.g. 1.05">
+        </div>
+
+        <div class="input-group">
+          <label for="currentStrength">Current Strength [Optional]</label>
+          <input type="text" id="currentStrength" placeholder="e.g. 582.01M">
+        </div>
+
+        <div class="input-group">
+          <label for="currentCoin">Current Coin [Optional]</label>
+          <input type="text" id="currentCoin" placeholder="e.g. 669.31M">
+        </div>
+
+        <div class="input-group">
+          <label for="currentCrown">Current Crown [Optional]</label>
+          <input type="text" id="currentCrown" placeholder="e.g. 36.11M">
+        </div>
+
+        <div class="input-group">
+          <label for="targetPetLevel">Target Pet Level</label>
+          <input type="number" id="targetPetLevel" min="0" step="1" value="100">
+        </div>
+
+        <div class="checkbox-group">
+          <label>
+            <input type="checkbox" id="petFastSwing">
+            Fast Swing
+          </label>
+        </div>
+
+        <button id="calculatePet" class="calculate-btn">Calculate</button>
+        <p id="petError" class="error-message"></p>
+      </section>
+
+      <section class="panel result-panel">
+        <h2>Results</h2>
+
+        <div class="result-item">
+          <span>Total XP Required</span>
+          <strong id="totalPetXP">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Owned XP</span>
+          <strong id="ownedPetXP">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Remaining XP</span>
+          <strong id="remainingPetXP">-</strong>
+        </div>
+
+        <div class="result-divider"></div>
+
+        <div class="result-item">
+          <span>Total Swings</span>
+          <strong id="totalPetSwings">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Remaining Swings</span>
+          <strong id="remainingPetSwings">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Total Time (Pure AFK)</span>
+          <strong id="totalPetTime">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Remaining Time (Pure AFK)</span>
+          <strong id="remainingPetTime">-</strong>
+        </div>
+
+        <div class="result-divider"></div>
+
+        <h3>Target Pet Stats</h3>
+
+        <div class="result-item">
+          <span>Strength</span>
+          <strong id="targetStrength">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Coin</span>
+          <strong id="targetCoin">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Crown</span>
+          <strong id="targetCrown">-</strong>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ELEMENT -->
+
+    <div class="xp-content" id="elementContent" hidden>
+
+      <section class="panel">
+        <h2>Element Calculator</h2>
+        <p class="pet-description">
+          Calculate the kills and time required to reach your target Element level.
+        </p>
+
+        <div class="input-group">
+          <label for="currentElementLevel">Current Level</label>
+          <input type="number" id="currentElementLevel" min="0" step="1" value="0">
+        </div>
+
+        <div class="input-group">
+          <label for="currentElementXP">Current XP</label>
+          <input type="text" id="currentElementXP" value="0">
+        </div>
+
+        <div class="input-group">
+          <label for="targetElementLevel">Target Level</label>
+          <input type="number" id="targetElementLevel" min="0" max="5000" step="1" value="0">
+        </div>
+
+        <div class="input-group">
+          <label for="miniMonsterXP">Mini Monster XP</label>
+          <input type="text" id="miniMonsterXP" value="0">
+        </div>
+
+        <div class="input-group">
+          <label for="bossXP">Boss XP</label>
+          <input type="text" id="bossXP" value="0">
+        </div>
+
+        <div class="checkbox-group">
+          <label>
+            <input type="checkbox" id="elementFastSwing">
+            Fast Swing
+          </label>
+        </div>
+
+        <div class="checkbox-group">
+          <label>
+            <input type="checkbox" id="doubleSaber">
+            Double Saber
+          </label>
+        </div>
+
+        <button id="calculateElement" class="calculate-btn">Calculate</button>
+        <p id="elementError" class="error-message"></p>
+      </section>
+
+      <section class="panel result-panel">
+        <h2>Results</h2>
+
+        <div class="result-item">
+          <span>Total XP Required</span>
+          <strong id="totalElementXP">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Remaining XP</span>
+          <strong id="remainingElementXP">-</strong>
+        </div>
+
+        <div class="result-divider"></div>
+
+        <div class="result-item">
+          <span>Required Cycles</span>
+          <strong id="requiredElementCycles">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Mini Monster Kills</span>
+          <strong id="miniMonsterKills">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Boss Kills</span>
+          <strong id="bossKills">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Total Kills</span>
+          <strong id="totalElementKills">-</strong>
+        </div>
+
+        <div class="result-divider"></div>
+
+        <div class="result-item">
+          <span>Target Level</span>
+          <strong id="finalElementLevel">-</strong>
+        </div>
+
+        <div class="result-item">
+          <span>Estimated Time [Based on 100+ zone]</span>
+          <strong id="estimatedElementTime">-</strong>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Saber Simulator Calculator</p>
+    <p class="credit">Created by mazt7, Scripted by ChatGPT.</p>
+    <p class="credit">Unofficial fan-made calculator. Feel free to DM me if you have any suggestions or encounter any issues! Discord: astromistle</p>
+  </footer>
+
+</div>
+
+<script src="js/numbers.js"></script>
+<script src="js/common.js"></script>
+<script src="js/xp.js"></script>
+
+</body>
+</html>
