@@ -160,8 +160,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const xpMultiplier =
         (doubleMastery ? 2 : 1) *
         (doubleSaber ? 2 : 1);
-const fastSwing = getElement("swingFastSwing").checked;
-const swingInterval = fastSwing ? 0.3 : 0.6;   
+
+      const fastSwing = getElement("swingFastSwing").checked;
+      const swingInterval = fastSwing ? 0.3 : 0.6;
+
       const result = calculateMastery({
         currentLevel: getElement("swingCurrentLevel").value,
         currentXP: getElement("swingCurrentXP").value,
@@ -174,10 +176,12 @@ const swingInterval = fastSwing ? 0.3 : 0.6;
       setResult("swingRemainingXP", formatNumber(result.remainingXP));
       setResult("swingXPPerAction", `${xpMultiplier} XP`);
       setResult("swingRequiredActions", formatNumber(result.requiredActions));
-       setResult(
-  "swingEstimatedTime",
-  formatTime(result.requiredActions * swingInterval)
-);
+
+      setResult(
+        "swingEstimatedTime",
+        formatTime(result.requiredActions * swingInterval)
+      );
+
       setResult("swingFinalLevel", getElement("swingTargetLevel").value);
 
     } catch (error) {
@@ -363,6 +367,19 @@ const swingInterval = fastSwing ? 0.3 : 0.6;
 
   const MAX_ELEMENT_LEVEL = 5000;
 
+  const ELEMENT_CYCLE_TIMES = {
+    100: {
+      bothOn: 93,
+      oneOn: 135,
+      bothOff: 220
+    },
+    500: {
+      bothOn: 130,
+      oneOn: 190,
+      bothOff: 305
+    }
+  };
+
   function getElementRequiredXP(currentLevel, targetLevel) {
     const count = targetLevel - currentLevel;
 
@@ -372,10 +389,17 @@ const swingInterval = fastSwing ? 0.3 : 0.6;
     );
   }
 
-  function getElementCycleTime(fastSwing, doubleSaber) {
-    if (fastSwing && doubleSaber) return 93;
-    if (fastSwing || doubleSaber) return 135;
-    return 220;
+  function getElementCycleTime(zone, fastSwing, doubleSaber) {
+    const times = ELEMENT_CYCLE_TIMES[zone];
+
+    if (!times) {
+      throw new Error("Please select a valid Zone.");
+    }
+
+    if (fastSwing && doubleSaber) return times.bothOn;
+    if (fastSwing || doubleSaber) return times.oneOn;
+
+    return times.bothOff;
   }
 
   function calculateElement({
@@ -384,6 +408,7 @@ const swingInterval = fastSwing ? 0.3 : 0.6;
     targetLevel,
     miniXP,
     bossXP,
+    zone,
     fastSwing,
     doubleSaber
   }) {
@@ -393,6 +418,7 @@ const swingInterval = fastSwing ? 0.3 : 0.6;
     targetLevel = Number(targetLevel);
     miniXP = Number(miniXP);
     bossXP = Number(bossXP);
+    zone = Number(zone);
 
     if (
       !Number.isSafeInteger(currentLevel) ||
@@ -405,7 +431,8 @@ const swingInterval = fastSwing ? 0.3 : 0.6;
       !Number.isSafeInteger(bossXP) ||
       currentXP < 0 ||
       miniXP <= 0 ||
-      bossXP <= 0
+      bossXP <= 0 ||
+      !ELEMENT_CYCLE_TIMES[zone]
     ) {
       throw new Error("Invalid input values.");
     }
@@ -470,7 +497,12 @@ const swingInterval = fastSwing ? 0.3 : 0.6;
     const remainingXP =
       currentXP + totalXPGained - totalXPNeeded;
 
-    const cycleTime = getElementCycleTime(fastSwing, doubleSaber);
+    const cycleTime = getElementCycleTime(
+      zone,
+      fastSwing,
+      doubleSaber
+    );
+
     const estimatedSeconds = requiredCycles * cycleTime;
 
     if (
@@ -490,6 +522,7 @@ const swingInterval = fastSwing ? 0.3 : 0.6;
       totalKills,
       requiredCycles,
       finalLevel: targetLevel,
+      cycleTime,
       estimatedSeconds
     };
   }
@@ -505,6 +538,7 @@ const swingInterval = fastSwing ? 0.3 : 0.6;
         targetLevel: getElement("targetElementLevel").value,
         miniXP: getElement("miniMonsterXP").value,
         bossXP: getElement("bossXP").value,
+        zone: getElement("elementZone").value,
         fastSwing: getElement("elementFastSwing").checked,
         doubleSaber: getElement("doubleSaber").checked
       });
@@ -523,7 +557,7 @@ const swingInterval = fastSwing ? 0.3 : 0.6;
     } catch (error) {
       setError(
         "elementError",
-        "Invalid input. Please check your values and the maximum level of 5,000."
+        error.message || "Invalid input. Please check your values and the maximum level of 5,000."
       );
     }
   });
