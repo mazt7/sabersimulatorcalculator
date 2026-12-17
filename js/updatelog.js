@@ -6,12 +6,20 @@
 // Add new updates at the TOP of this list.
 
 const updates = [
+   {
+    version: "v3.1.1",
+    date: "2026-12-17",
+    title: "Where's Update log?",
+    features: [],
+    improvements: [],
+    fixes: ["Fixed Update log failed to show."]
+  },
     {
     version: "v3.1.0",
     date: "2026-12-16",
     title: "Element XP Improvements",
     features: [],
-    improvements: ["Separated the Element XP Calculator into Zone 100 and Zone 500. also reminder that estimated time might be accurate."
+    improvements: ["Separated the Element XP Calculator into Zone 100 and Zone 500. also reminder that estimated time might be accurate.",
                   "Added New classes database. (Nutcracker & Frozen Knight)"],
     fixes: []
   },
