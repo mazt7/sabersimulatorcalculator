@@ -222,8 +222,8 @@ Frostblade|9.85kDS
 Gingerbread Knight|1.48kDT
 Nutcracker|222kDT
 Frozen Knight|33.3kDU
-Class 219|4.99kDV
-Class 220|748kDV
+Peppermint Golem|4.99kDV
+Master Elf|748kDV
 `;
 
 // Convert text data into calculator data
