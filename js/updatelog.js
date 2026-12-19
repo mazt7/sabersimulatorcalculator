@@ -12,7 +12,7 @@ const updates = [
     title: "Winter Event Pt.3",
     features: [],
     improvements: ["Added New classes database. (Peppermint Golem & Master Elf)"],
-    fixes: []
+    fixes: ["[FIXING] Currently last updated date showing incorrect."]
   },
    {
     version: "v3.1.1",
