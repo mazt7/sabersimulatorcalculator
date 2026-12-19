@@ -7,6 +7,14 @@
 
 const updates = [
    {
+    version: "v3.1.2",
+    date: "2026-12-19",
+    title: "Winter Event Pt.3",
+    features: [],
+    improvements: ["Added New classes database. (Peppermint Golem & Master Elf)"],
+    fixes: []
+  },
+   {
     version: "v3.1.1",
     date: "2026-12-17",
     title: "Where's Update log?",
