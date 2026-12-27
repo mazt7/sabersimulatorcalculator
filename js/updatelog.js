@@ -7,6 +7,14 @@
 
 const updates = [
    {
+    version: "v3.1.3",
+    date: "2026-12-27",
+    title: "Winter Event Pt.4",
+    features: [],
+    improvements: ["Added New classes database. (Snow Goddess & Frost Dragon)"],
+    fixes: ["Fixed last updated date showing incorrect."]
+  },
+   {
     version: "v3.1.2",
     date: "2026-12-19",
     title: "Winter Event Pt.3",
