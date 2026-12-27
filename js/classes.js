@@ -224,8 +224,8 @@ Nutcracker|222kDT
 Frozen Knight|33.3kDU
 Peppermint Golem|4.99kDV
 Master Elf|748kDV
-Class 221|112kDW
-Class 222|16.8kDX
+Snow Goddess|112kDW
+Frost Dragon|16.8kDX
 `;
 
 // Convert text data into calculator data
