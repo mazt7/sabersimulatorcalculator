@@ -226,8 +226,8 @@ Peppermint Golem|4.99kDV
 Master Elf|748kDV
 Snow Goddess|112kDW
 Frost Dragon|16.8kDX
-Blizzard Wolf|2.53kDY
-Midnight Regent|379kDY
+Blizzard Wolf|2.52kDY
+Midnight Regent|378kDY
 `;
 
 // Convert text data into calculator data
